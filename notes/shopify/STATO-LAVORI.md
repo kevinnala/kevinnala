@@ -1,0 +1,30 @@
+# Stato lavori Shopify – da riprendere
+
+Ultimo aggiornamento: 30/11/2026
+
+## Fatto
+- Installate in `.claude/skills/` le skill e-commerce: nexscope (Shopify + generiche), visual copywriting,
+  40RTY shopify-admin-skills, Shopify AI Toolkit (`shopify`, `ucp`).
+- Audit "agentic readiness" dello store: punteggio iniziale 62/100.
+- Tema live: link WhatsApp del pulsante flottante corretto (+39) e tariffa di spedizione nel JSON-LD
+  portata a 15 € (consegna 24/48h). Pubblicato.
+- Assegnata la categoria Shopify a 619 prodotti Actona che ne erano privi (0 prodotti attivi senza categoria).
+- Preparata l'anteprima degli attributi (colore, materiali, tessuto…): 1.625 valori su 717 prodotti,
+  file `anteprima-attributi-prodotti.xlsx` inviato in chat. Nulla ancora scritto su Shopify.
+
+## Da fare (in sospeso)
+1. Decidere come scrivere gli attributi: solo affidabilità "alta" (consigliato), tutti, o dopo revisione.
+   Per scriverli: rigenerare l'anteprima con `infer_attrs.py` (servono i prodotti scaricati di nuovo),
+   abilitare le definizioni metafield standard della categoria, creare i metaobject con
+   `taxonomy_reference` e poi `metafieldsSet`.
+2. 100 prodotti analizzati con descrizione troncata (chiamata rifiutata): rifare il download completo.
+3. A mano nell'editor tema: link WhatsApp nel footer -> `https://wa.me/393382007281`
+   (anche barra annunci, ora disattivata).
+4. A mano: incollare la nuova informativa spedizioni (24/48h, 15 € IT / 20 € UE / 40 € resto del mondo).
+5. Altri punti audit: codici a barre/GTIN assenti, `llms.txt`, schema Organization (contatti, sameAs vuoti),
+   possibile JSON-LD doppio con l'app Plug-in SEO, email di contatto diverse tra footer e policy.
+
+## Prossima sessione
+- Amazon: l'utente vuole aiuto per vendere su Amazon. Skill escluse in precedenza perché non Shopify:
+  si possono installare quelle Amazon di nexscope-ai/eCommerce-Skills e nexscope-ai/Amazon-Skills.
+- "Vediamo altro": riprendere la lista qui sopra.
