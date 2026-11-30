@@ -28,3 +28,7 @@ Ultimo aggiornamento: 30/11/2026
 - Amazon: l'utente vuole aiuto per vendere su Amazon. Skill escluse in precedenza perché non Shopify:
   si possono installare quelle Amazon di nexscope-ai/eCommerce-Skills e nexscope-ai/Amazon-Skills.
 - "Vediamo altro": riprendere la lista qui sopra.
+- Ricerca nuovi clienti B2B: SAP sconsigliato per lead generation (è un ERP). Proposta: CRM leggero
+  (HubSpot/Pipedrive/Zoho) + lista mirata di tappezzieri, sellerie, cantieri nautici, carrozzerie,
+  contract/hotel, arredatori (Google Maps, Registro Imprese per ATECO, LinkedIn, fiere).
+  Valutare un ERP solo se serve integrare magazzino/ordini/fatture tra Shopify e Amazon.
