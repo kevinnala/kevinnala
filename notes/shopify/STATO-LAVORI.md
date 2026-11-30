@@ -32,3 +32,7 @@ Ultimo aggiornamento: 30/11/2026
   (HubSpot/Pipedrive/Zoho) + lista mirata di tappezzieri, sellerie, cantieri nautici, carrozzerie,
   contract/hotel, arredatori (Google Maps, Registro Imprese per ATECO, LinkedIn, fiere).
   Valutare un ERP solo se serve integrare magazzino/ordini/fatture tra Shopify e Amazon.
+- Fornitore crociere (MSC, Royal Caribbean): iscrizione al portale fornitori resta "da accreditare" finché
+  un buyer non avvia la qualifica. Da fare: messaggio in inglese ai buyer (Supply Chain / Sourcing, area
+  hotel-interni-refit), verificare quali articoli hanno certificazione IMO FTP Code / MED, lista di
+  allestitori navali e ditte di refit italiane come canale alternativo.
