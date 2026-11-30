@@ -36,3 +36,5 @@ Ultimo aggiornamento: 30/11/2026
   un buyer non avvia la qualifica. Da fare: messaggio in inglese ai buyer (Supply Chain / Sourcing, area
   hotel-interni-refit), verificare quali articoli hanno certificazione IMO FTP Code / MED, lista di
   allestitori navali e ditte di refit italiane come canale alternativo.
+  Contatti da preparare: Costa Crociere (Genova, gruppo Carnival: portale solo su invito del buyer),
+  TUI Cruises (Amburgo, 50% Royal Caribbean), AIDA (gruppo Carnival), Meyer Werft e Fincantieri (allestitori).
