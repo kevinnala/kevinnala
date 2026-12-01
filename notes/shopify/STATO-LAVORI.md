@@ -79,7 +79,8 @@ tolto "Legno di quercia" su Seaford (scaffale, libreria), Wilma 101 e Palmdale, 
 Prolunga Southampton colore Grigio → Marrone; Divina Plain e Belgravia Velvet: categoria → Tessuto;
 Piedi in Plastica: opzione COLORE → Altezza; collezione Promozioni rinominata "IN EVIDENZA DEL MESE"
 (nessun prodotto è scontato); Gommapiuma, testo e SEO accorciati.
-Da decidere/servono dati: descrizione del Fusore (testo da hobby, servono le specifiche); peso 0 su 53 divani/letti
+FATTO: 150 kg su 26 divani Ariel Italia che pesavano 0 (Rudy 200 kg e Actona invariati).
+Da decidere/servono dati: descrizione del Fusore (testo da hobby, servono le specifiche); peso 0 sui letti (Amos, Celine, Panerai…)
 e su 10 articoli (materasso Catalani, pouf, taglierina Bosch, graffatrice, punti, forbici, aghi, velcro);
 immagine "promozione speciale" della collezione; Palmdale, seconda finitura troncata; descrizioni Actona
 in contraddizione: Texas "blu scuro" vs Beige, Spencer "beige", Sylvia base "grigio" vs nero; Madison, opzione Size 1/2.
