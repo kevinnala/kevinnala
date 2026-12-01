@@ -41,3 +41,10 @@ Ultimo aggiornamento: 30/11/2026
   allestitori navali e ditte di refit italiane come canale alternativo.
   Contatti da preparare: Costa Crociere (Genova, gruppo Carnival: portale solo su invito del buyer),
   TUI Cruises (Amburgo, 50% Royal Caribbean), AIDA (gruppo Carnival), Meyer Werft e Fincantieri (allestitori).
+
+## Audit catalogo completo (01/12/2026) — punteggio 60/100
+Priorità: 1) prezzo Fusore per Colla 4.500 € (errore?) e prezzi incoerenti nelle famiglie (Teorema 2.600/2.500);
+2) 619 Actona non pubblicati su Google/Meta; 3) giacenze finte (100/50 fisse) sul 94%; 4) testo collezione
+Promozioni ("sconti dal 50%") a rischio Omnibus; 5) collezione Gommapiuma su Misura non pubblicata (404), redirect
+Moquette Car/Naval; 6) 13 famiglie duplicate (28 pagine); 7) costi d'acquisto mancanti (884) o = prezzo (137);
+8) foto 500px (323) / <3 foto (251); 9) 25 prodotti con misure nel titolo senza varianti; 10) pesi, SKU duplicati, testi.
