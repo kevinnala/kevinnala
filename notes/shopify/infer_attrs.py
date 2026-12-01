@@ -226,7 +226,7 @@ for p in P:
             if len(hits) > 3:   # "available from neutral to bright colours like…": a range, not the product
                 hits = []
         if hits:
-            plan[p['id']]['1'] = [h[0] for h in hits]
+            plan[p['id']]['1'] = {'conf': conf, 'vals': [h[0] for h in hits]}
             for h in hits:
                 shown = {'descrizione': h[2], 'scheda Materiali': sect_text[:160]}.get(src, ', '.join(opts) or title)
                 rows.append([title, p['cat_name'], 'Colore', h[1], conf, src, shown])
@@ -271,7 +271,7 @@ for p in P:
                     hits = find(rules, text, multi=multi)
                 conf = 'alta' if attr in ('2777', '4', '2790') else 'media'
         if hits:
-            plan[p['id']][attr] = [h[0] for h in hits]
+            plan[p['id']][attr] = {'conf': conf, 'vals': [h[0] for h in hits]}
             for h in hits:
                 rows.append([title, p['cat_name'], label, h[1], conf, src, h[2]])
             stats[label + '/' + conf] += 1

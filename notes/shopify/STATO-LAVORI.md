@@ -13,7 +13,10 @@ Ultimo aggiornamento: 30/11/2026
   file `anteprima-attributi-prodotti.xlsx` inviato in chat. Nulla ancora scritto su Shopify.
 
 ## Da fare (in sospeso)
-1. Decidere come scrivere gli attributi: solo affidabilità "alta" (consigliato), tutti, o dopo revisione.
+1. FATTO 01/12: scritti 476 attributi ad affidabilità alta (colore, materiale mobili, tessuto, materiale,
+   materiale hardware, rivestimento). Bloccati 341 valori su tavoli/tavolini/comodini/scrivanie/consolle:
+   Shopify non abilita quei campi per quelle categorie via API (definizioni 'shopify' non modificabili).
+   Da verificare nell'admin se compaiono tra i "metafield di categoria". Righe gialle (affidabilità media) ancora da fare.
    Per scriverli: rigenerare l'anteprima con `infer_attrs.py` (servono i prodotti scaricati di nuovo),
    abilitare le definizioni metafield standard della categoria, creare i metaobject con
    `taxonomy_reference` e poi `metafieldsSet`.
