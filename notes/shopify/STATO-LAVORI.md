@@ -82,5 +82,5 @@ Piedi in Plastica: opzione COLORE → Altezza; collezione Promozioni rinominata 
 FATTO: descrizioni Texas (beige), Spencer (3 colori reali) e Sylvia 115 (base nero opaco, 5 colori). FATTO: pesi materasso Catalani 40, graffatrice 4, punti serie 80 1,7, forbici e velcro 0,1 kg , pouf Atena e Rudy 18 kg, taglierina Bosch 8 kg, aghi 50 g. FATTO: 80 kg su 27 letti Ariel Italia (141 varianti). FATTO: 150 kg su 26 divani Ariel Italia che pesavano 0 (Rudy, compreso Rudy Divano Town, a 200 kg; Actona invariati).
 Da decidere/servono dati: descrizione del Fusore (testo da hobby, servono le specifiche); peso 0 sui letti (Amos, Celine, Panerai…)
 e su 10 articoli (materasso Catalani, pouf, taglierina Bosch, graffatrice, punti, forbici, aghi, velcro);
-immagine "promozione speciale" della collezione; Palmdale, seconda finitura troncata; descrizioni Actona
+immagine "promozione speciale" della collezione; Palmdale, seconda finitura troncata (rimandato dall'utente; colore impostato a Marrone + Nero); descrizioni Actona
 in contraddizione: Madison, opzione Size 1/2.
