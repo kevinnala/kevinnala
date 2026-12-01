@@ -106,4 +106,4 @@ in contraddizione: Madison, opzione Size 1/2.
 - Vowalon (14 collezioni confrontate con vowalon.eu): nessun colore mancante nel negozio. TOLTI i colori fuori catalogo
   Peri avocado 016044, noce 016045, uva 016047 e Pasco moka 021605, con le loro foto (backup scratchpad/vowalon_rimossi_backup.json).
   FATTO: prezzo unico Pisa 26,00 € (31 colori, prima 16,00/25,64) e Pavona 55,00 € (13 colori, prima 44,00/54,94).
-  FATTO: schede tecniche Vowalon corrette (Pisa, Prestige, Puria Basic/Linen, Pasco, Padova Plus, Amalfi). Backup scratchpad/vowalon_desc_backup.json. Pisa ora >200.000 Martindale (valore attuale Vowalon). Padova Plus: tolta la nautica; productType ancora "Similpelle per nautica e arredamento" (da decidere).
+  FATTO: schede tecniche Vowalon corrette (Pisa, Prestige, Puria Basic/Linen, Pasco, Padova Plus, Amalfi). Backup scratchpad/vowalon_desc_backup.json. Pisa ora >200.000 Martindale (valore attuale Vowalon). Padova Plus: tolta la nautica; productType "Similpelle per nautica e arredamento" lasciato così (decisione utente).
