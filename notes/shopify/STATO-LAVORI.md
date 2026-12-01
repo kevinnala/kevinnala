@@ -59,7 +59,7 @@ Moquette Car/Naval; 6) 13 famiglie duplicate (28 pagine); 7) costi d'acquisto ma
   adesivo Termik (verso colla-alta-temperatura-4-kg), YKK 40 mm e filato titolo 30 vanno ai prodotti giusti.
 
 ### Ancora da fare (servono dati o decisioni dell'utente)
-1. FATTO: Moquette Car e Naval non sono più in vendita (restano archiviate). Redirect: Car -> /collections/automotive-1, Naval -> /collections/nautica-1. Giacenza (700/100) ancora a magazzino in Shopify: azzerarla se la merce non c'è più.
+1. FATTO: Moquette Car e Naval non sono più in vendita (restano archiviate). Redirect: Car -> /collections/automotive-1, Naval -> /collections/nautica-1. Giacenze azzerate (Car 7 varianti da 100 a 0, Naval da 100 a 0, motivo: correzione).
 2. Prezzi incoerenti nelle famiglie di prodotti: Teorema 2.600/2.500, Crono, Rudy, Divano File.
 3. Giacenze: il 94% ha valori fissi finti (100/50). Servono le giacenze reali.
 4. Costi d'acquisto: 884 mancanti e 137 uguali al prezzo di vendita.
