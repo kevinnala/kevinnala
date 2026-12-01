@@ -112,3 +112,7 @@ in contraddizione: Madison, opzione Size 1/2.
   scratchpad/sku_duplicati.csv, in attesa dell'ok. 3 varianti senza SKU (materasso-catalani x2, rete-nautica 160 cm).
 - FATTO: attributi ad affidabilità media, 113 valori scritti su 67 prodotti (55 colori, 57 materiali mobili, 1 rivestimento), verificati. 12 scartati perché il testo non li conferma più (es. solo "effetto rovere"). 128 valori su 66 prodotti bloccati da Shopify per categoria (tavoli da pranzo, tavolini, comodini, scrivanie). Log: scratchpad/attr/media_write_log.json.
 - Foto ufficiali Actona/Bosch/YKK/Tenax: nessuna aggiunta. Actona: foto solo nel portale rivenditori (shop.actonagroup.com). Bosch: sito bloccato dalla rete della sessione. Tenax e cerniera YKK: prodotto non identificato con certezza. YKK Snad: foto ufficiale solo 350 px, tolta. Inviata all'utente la lista scatti (scratchpad/lista-scatti-foto.xlsx).
+- FATTO: Foley 80x80 unificato ("Tavolino da caffè Foley 80x80" H000025540 archiviato, redirect alla pagina con 2 finiture).
+  Il sito ACT Distribuzione mostra la stessa foto per entrambi.
+- IN CORSO: immagini generate (scheda prodotto + misure) per i prodotti con poche foto o foto piccole, dalla foto esistente e dai dati
+  della scheda. Script in scratchpad/genscripts/make_cards.py. Rete dell'ambiente: aggiunti cdn.shopify.com e shopify-staged-uploads.
