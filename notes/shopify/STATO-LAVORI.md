@@ -91,3 +91,8 @@ in contraddizione: Madison, opzione Size 1/2.
 - moquette, moquette-glamour, -dolcevita, -eros -> /products/moquette-oceania.
 - taglierina-bosch e taglierina-bosh -> entrambi /products/taglierina-bosch-kit-completo.
 - In corso: riscrittura delle descrizioni duplicate (divani, tessuti auto, tappeti, oscuranti, bastoni), con verifica prima di pubblicarle.
+- FATTO: 59 descrizioni duplicate riscritte e verificate da agenti. Backup dei testi vecchi in scratchpad/desc_backup.json (non nel repo).
+  Rudy Town tiene il testo Rudy; Teorema Cottolino ha un testo nuovo; Crown e Jazz descritti come tessuti; Azur 37 indica 5 colori.
+- FATTO: "Stralis Shangai" rinominato "Shanghai" (titolo, testo, SEO; handle invariato). Divano Logan (doppione) archiviato,
+  con redirect alla scheda LOGAN ENVOL con misure. Cooper Single archiviato (non più in vendita), con redirect ad accessori-per-tende.
+- DA DECIDERE: Teorema Envol (2.500 €, 3 foto) vs TEOREMA cm 185-225-265 Envol (2.600 €, 19 foto): quale prezzo tenere prima di unirli.
