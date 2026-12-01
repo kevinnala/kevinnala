@@ -103,3 +103,8 @@ in contraddizione: Madison, opzione Size 1/2.
 - FATTO: cuscini in gommapiuma, 22 pagine unite in 3 prodotti attivi (seduta 150 varianti, schienale 90, pallet/panche/dondoli 90), prezzi verificati (0 differenze), stessi 12 canali, collezione gommapiuma automatica ok, 22 vecchie archiviate + 22 redirect verificati.
   Backup in scratchpad/cuscini_backup.json. FATTO Bullette: unite in "Bullette per Tappezzeria" (8 varianti Finitura × Formato, stessi prezzi, 12 canali), 8 vecchie archiviate, 16 redirect (anche liste-*/chiodini-*). Backup scratchpad/bullette_backup.json. Tolto il tag refuso BULETTE. Tutte le 8 varianti ora "continua a vendere se esaurito".
 - FATTO: alt text sistemato su 48 file immagine (vuoti, codici colore, un prompt AI rimasto su Lisbona); backup scratchpad/alt_backup.json. Elenco foto_da_rifare.csv: 277 prodotti (219 con meno di 3 foto, 155 con foto < 800px, 1 da Amazon/eBay: pisa).
+- Vowalon (14 collezioni confrontate con vowalon.eu): nessun colore mancante nel negozio. TOLTI i colori fuori catalogo
+  Peri avocado 016044, noce 016045, uva 016047 e Pasco moka 021605, con le loro foto (backup scratchpad/vowalon_rimossi_backup.json).
+  DA DECIDERE: prezzo unico per Pisa (25 colori a 16,00 €, 6 a 25,64 €) e Pavona (2 a 44,00 €, 11 a 54,94 €).
+  DA FARE: schede tecniche da allineare a Vowalon (Pisa/Prestige: Martindale e US Coast Guard probabilmente scambiati;
+  Puria valori sottostimati; Pasco/Padova Plus/Amalfi descrizioni scarne; Padova Plus proposta per nautica senza IMO).
