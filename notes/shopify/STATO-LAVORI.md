@@ -98,7 +98,7 @@ in contraddizione: Madison, opzione Size 1/2.
 - FATTO: Teorema unificato su TEOREMA cm 185-225-265 Envol (2.600 €, 19 foto); "Teorema Divano - Envol" archiviato + redirect. NOTA: la scheda tenuta non entra nella collezione automatica DIVANI & LETTI (regola non leggibile via API): aggiungere la condizione dall'admin.
 - Foley e Vega NON sono doppioni: i codici fornitore sono diversi. Vega tondo 90 "da salotto" ha il piano in vetro: rinominato
   "Tavolino da salotto Vega tondo 90 con piano in vetro", corretto un refuso. Foley caffè tondo 80: tolta una riga vuota nei materiali.
-  Roger e Vivi: anche loro 4 articoli diversi (proposta di aggiungere il colore al titolo, in attesa del sì).
+  Roger e Vivi: 4 articoli diversi. FATTO: colore aggiunto ai titoli (Roger Grigio / Roger Beige / Vivi Beige - struttura grigia / Vivi Sabbia - struttura nera); Vivi beige: tolti ~25 punti vuoti; Vivi sabbia: peso da 0,1 a 5,6 kg come la gemella, corretto FSC.
 - Crono Pastel (2.800 €) e Divano File (3.000 € contro File con Balza 2.150 €): servono i prezzi giusti dall'utente.
 - IN CORSO: cuscini in gommapiuma, 22 pagine unite in 3 prodotti (seduta, schienale, pallet/panche/dondoli) con Misura × Densità × Spessore.
   Backup in scratchpad/cuscini_backup.json. Bullette: proposta 1 prodotto (Finitura × Formato), in attesa del sì.
