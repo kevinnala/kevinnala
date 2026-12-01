@@ -71,3 +71,15 @@ Moquette Car/Naval; 6) 13 famiglie duplicate (28 pagine); 7) costi d'acquisto ma
 10. Da fare a mano: link del footer (policy) e WhatsApp, incollare l'informativa spedizioni.
 11. Attributi: 341 bloccati su tavoli e simili, più quelli ad affidabilità media.
 12. Amazon: in attesa di 3 risposte (stato dell'account, quali prodotti, FBM o FBA). Lista lead B2B. Contatti con le compagnie di crociera.
+
+### Ricontrollo con 6 agenti (01/12/2026)
+Esito: tutto a posto su pubblicazione (619 Actona e 1.055 attivi su tutti i canali) e sui 506 redirect, nessuno rotto né in catena.
+Correzioni fatte: 4 oscuranti con tessuto Acrilico → Poliestere; Lisbona Fintapelle, tolto tessuto "Pelle";
+tolto "Legno di quercia" su Seaford (scaffale, libreria), Wilma 101 e Palmdale, dove è solo un effetto rovere;
+Prolunga Southampton colore Grigio → Marrone; Divina Plain e Belgravia Velvet: categoria → Tessuto;
+Piedi in Plastica: opzione COLORE → Altezza; collezione Promozioni rinominata "IN EVIDENZA DEL MESE"
+(nessun prodotto è scontato); Gommapiuma, testo e SEO accorciati.
+Da decidere/servono dati: descrizione del Fusore (testo da hobby, servono le specifiche); peso 0 su 53 divani/letti
+e su 10 articoli (materasso Catalani, pouf, taglierina Bosch, graffatrice, punti, forbici, aghi, velcro);
+immagine "promozione speciale" della collezione; Palmdale, seconda finitura troncata; descrizioni Actona
+in contraddizione: Texas "blu scuro" vs Beige, Spencer "beige", Sylvia base "grigio" vs nero; Madison, opzione Size 1/2.
