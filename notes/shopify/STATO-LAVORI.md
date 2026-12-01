@@ -105,6 +105,6 @@ in contraddizione: Madison, opzione Size 1/2.
 - FATTO: alt text sistemato su 48 file immagine (vuoti, codici colore, un prompt AI rimasto su Lisbona); backup scratchpad/alt_backup.json. Elenco foto_da_rifare.csv: 277 prodotti (219 con meno di 3 foto, 155 con foto < 800px, 1 da Amazon/eBay: pisa).
 - Vowalon (14 collezioni confrontate con vowalon.eu): nessun colore mancante nel negozio. TOLTI i colori fuori catalogo
   Peri avocado 016044, noce 016045, uva 016047 e Pasco moka 021605, con le loro foto (backup scratchpad/vowalon_rimossi_backup.json).
-  DA DECIDERE: prezzo unico per Pisa (25 colori a 16,00 €, 6 a 25,64 €) e Pavona (2 a 44,00 €, 11 a 54,94 €).
+  FATTO: prezzo unico Pisa 26,00 € (31 colori, prima 16,00/25,64) e Pavona 55,00 € (13 colori, prima 44,00/54,94).
   DA FARE: schede tecniche da allineare a Vowalon (Pisa/Prestige: Martindale e US Coast Guard probabilmente scambiati;
   Puria valori sottostimati; Pasco/Padova Plus/Amalfi descrizioni scarne; Padova Plus proposta per nautica senza IMO).
