@@ -123,3 +123,7 @@ in contraddizione: Madison, opzione Size 1/2.
 - Regole Google: le immagini aggiuntive possono contenere grafica, ma non info del negozio o inviti all'azione. Tolta la fascia
   "Ariel Italia · Assistenza WhatsApp" dalle immagini generate (make_cards.py); l'agente sostituisce quelle già caricate.
 - IN CORSO: audit di conformità Google Merchant Center con 5 controllori + verifica (dati prodotto, immagini, sito/policy, prezzi/promo, contenuti limitati).
+- FATTO: audit regole Google Merchant (scratchpad/audit-google-merchant.xlsx): 5 problemi gravi, 15 medi, 10 lievi.
+  Gravi: 41 immagini principali < 500 px (obbligo dal 31/01/2027); ~22 immagini principali con loghi/watermark di terzi o screenshot;
+  ~16 principali che sono campionari/disegni/solo tessuto; ragione sociale/indirizzo/telefono diversi tra footer, recapiti e note legali;
+  FAQ spedizione 12,50 € in ogni scheda ma tariffa Shopify 15 €.
