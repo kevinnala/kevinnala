@@ -107,3 +107,6 @@ in contraddizione: Madison, opzione Size 1/2.
   Peri avocado 016044, noce 016045, uva 016047 e Pasco moka 021605, con le loro foto (backup scratchpad/vowalon_rimossi_backup.json).
   FATTO: prezzo unico Pisa 26,00 € (31 colori, prima 16,00/25,64) e Pavona 55,00 € (13 colori, prima 44,00/54,94).
   FATTO: schede tecniche Vowalon corrette (Pisa, Prestige, Puria Basic/Linen, Pasco, Padova Plus, Amalfi). Backup scratchpad/vowalon_desc_backup.json. Pisa ora >200.000 Martindale (valore attuale Vowalon). Padova Plus: tolta la nautica; productType "Similpelle per nautica e arredamento" lasciato così (decisione utente).
+- SKU (controllo su 5.433 varianti): 361 duplicati. 338 sono copie archiviate di cuscini e bullette (normale). 23 sono articoli diversi:
+  velc01-09 (asola/uncino), ARL-POLYPVC650-* (250/300 cm), "100" (cianacrilato vs Panda Celeste). Codici nuovi proposti in
+  scratchpad/sku_duplicati.csv, in attesa dell'ok. 3 varianti senza SKU (materasso-catalani x2, rete-nautica 160 cm).
