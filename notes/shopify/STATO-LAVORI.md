@@ -120,3 +120,6 @@ in contraddizione: Madison, opzione Size 1/2.
 - FATTO: "Graffatrice Omer" rinominata "Graffatrice Omer Becco Corto".
 - FATTO: Crono e Crono Punzonata uniti in "Crono Vera Pelle" (handle crono), opzione Finitura Liscia/Punzonata a 178 €, con le foto di entrambe; Crono Punzonata archiviato + redirect; descrizione corretta (prima diceva "punzonata" anche per la liscia).
 - DA DECIDERE: Boris + Boris Bison come varianti: serve il nome del rivestimento della versione standard.
+- Regole Google: le immagini aggiuntive possono contenere grafica, ma non info del negozio o inviti all'azione. Tolta la fascia
+  "Ariel Italia · Assistenza WhatsApp" dalle immagini generate (make_cards.py); l'agente sostituisce quelle già caricate.
+- IN CORSO: audit di conformità Google Merchant Center con 5 controllori + verifica (dati prodotto, immagini, sito/policy, prezzi/promo, contenuti limitati).
