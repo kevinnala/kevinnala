@@ -111,3 +111,4 @@ in contraddizione: Madison, opzione Size 1/2.
   velc01-09 (asola/uncino), ARL-POLYPVC650-* (250/300 cm), "100" (cianacrilato vs Panda Celeste). FATTO: 23 codici resi unici (velcNN-UNC, ARL-POLYPVC650-300-*, Panda Celeste) e 3 codici aggiunti (Catalani x2, rete nautica 160). Codici proposti in
   scratchpad/sku_duplicati.csv, in attesa dell'ok. 3 varianti senza SKU (materasso-catalani x2, rete-nautica 160 cm).
 - Anteprima attributi ad affidabilità media inviata (scratchpad/anteprima-attributi-media.xlsx): 253 valori su 137 prodotti, in attesa di ok. Dati del 01/12 mattina: da ricalcolare prima di scrivere.
+- Foto ufficiali Actona/Bosch/YKK/Tenax: nessuna aggiunta. Actona: foto solo nel portale rivenditori (shop.actonagroup.com). Bosch: sito bloccato dalla rete della sessione. Tenax e cerniera YKK: prodotto non identificato con certezza. YKK Snad: foto ufficiale solo 350 px, tolta. Inviata all'utente la lista scatti (scratchpad/lista-scatti-foto.xlsx).
