@@ -48,3 +48,26 @@ Priorità: 1) prezzo Fusore per Colla 4.500 € (errore?) e prezzi incoerenti ne
 Promozioni ("sconti dal 50%") a rischio Omnibus; 5) collezione Gommapiuma su Misura non pubblicata (404), redirect
 Moquette Car/Naval; 6) 13 famiglie duplicate (28 pagine); 7) costi d'acquisto mancanti (884) o = prezzo (137);
 8) foto 500px (323) / <3 foto (251); 9) 25 prodotti con misure nel titolo senza varianti; 10) pesi, SKU duplicati, testi.
+
+### Fatto il 01/12/2026 (dopo l'audit)
+- Fusore per Colla: il prezzo di 4.500 € è CORRETTO (macchinario grande). Corretto il peso: da 0,2 kg a 150 kg.
+- Pubblicati i 619 prodotti Actona e le 11 collezioni Actona su Google & YouTube e su Facebook & Instagram.
+- Pubblicata la collezione Gommapiuma su Misura (Negozio online + Google + Meta).
+- Riscritti il testo e la SEO della collezione Promozioni: tolto "sconti dal 50%", per il rischio Omnibus.
+- Sistemati 14 redirect: 6 catene ora puntano direttamente alla destinazione finale; catalogo-vowalon
+  porta a /collections/ecopelle; le 3 tende sartoriali portano a /collections/tendaggi; velcro asola,
+  adesivo Termik (verso colla-alta-temperatura-4-kg), YKK 40 mm e filato titolo 30 vanno ai prodotti giusti.
+
+### Ancora da fare (servono dati o decisioni dell'utente)
+1. Moquette Car (700 pz) e Moquette Naval (100 pz): sono archiviate ma hanno ancora giacenza. Decidere se riattivarle o fare un redirect.
+2. Prezzi incoerenti nelle famiglie di prodotti: Teorema 2.600/2.500, Crono, Rudy, Divano File.
+3. Giacenze: il 94% ha valori fissi finti (100/50). Servono le giacenze reali.
+4. Costi d'acquisto: 884 mancanti e 137 uguali al prezzo di vendita.
+5. Foto: 323 piccole (500px) e 251 prodotti con meno di 3 foto. 22 prodotti usano foto prese da Amazon/eBay: verificare i diritti.
+6. 25 prodotti hanno le misure nel titolo ma non hanno varianti di misura.
+7. 13 famiglie duplicate (28 pagine) da unire, con redirect 301.
+8. 194 pesi da sistemare, 23 SKU duplicati, testi boilerplate o copiati.
+9. Circa 27 redirect di lampade e paralumi puntano ai divani, quelli di tappeti/moquette ai tessuti. Taglierina Bosh/Bosch.
+10. Da fare a mano: link del footer (policy) e WhatsApp, incollare l'informativa spedizioni.
+11. Attributi: 341 bloccati su tavoli e simili, più quelli ad affidabilità media.
+12. Amazon: in attesa di 3 risposte (stato dell'account, quali prodotti, FBM o FBA). Lista lead B2B. Contatti con le compagnie di crociera.
