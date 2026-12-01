@@ -116,3 +116,7 @@ in contraddizione: Madison, opzione Size 1/2.
   Il sito ACT Distribuzione mostra la stessa foto per entrambi.
 - IN CORSO: immagini generate (scheda prodotto + misure) per i prodotti con poche foto o foto piccole, dalla foto esistente e dai dati
   della scheda. Script in scratchpad/genscripts/make_cards.py. Rete dell'ambiente: aggiunti cdn.shopify.com e shopify-staged-uploads.
+- FATTO: collezione TAPPETI creata (automatica, tipo prodotto = Tappeto, 5 prodotti), pubblicata su negozio/Google/Meta; i 5 redirect dei vecchi tappeti ora portano lì.
+- FATTO: "Graffatrice Omer" rinominata "Graffatrice Omer Becco Corto".
+- FATTO: Crono e Crono Punzonata uniti in "Crono Vera Pelle" (handle crono), opzione Finitura Liscia/Punzonata a 178 €, con le foto di entrambe; Crono Punzonata archiviato + redirect; descrizione corretta (prima diceva "punzonata" anche per la liscia).
+- DA DECIDERE: Boris + Boris Bison come varianti: serve il nome del rivestimento della versione standard.
