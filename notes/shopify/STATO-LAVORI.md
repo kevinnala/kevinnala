@@ -95,4 +95,4 @@ in contraddizione: Madison, opzione Size 1/2.
   Rudy Town tiene il testo Rudy; Teorema Cottolino ha un testo nuovo; Crown e Jazz descritti come tessuti; Azur 37 indica 5 colori.
 - FATTO: "Stralis Shangai" rinominato "Shanghai" (titolo, testo, SEO; handle invariato). Divano Logan (doppione) archiviato,
   con redirect alla scheda LOGAN ENVOL con misure. Cooper Single archiviato (non più in vendita), con redirect ad accessori-per-tende.
-- DA DECIDERE: Teorema Envol (2.500 €, 3 foto) vs TEOREMA cm 185-225-265 Envol (2.600 €, 19 foto): quale prezzo tenere prima di unirli.
+- FATTO: Teorema unificato su TEOREMA cm 185-225-265 Envol (2.600 €, 19 foto); "Teorema Divano - Envol" archiviato + redirect. NOTA: la scheda tenuta non entra nella collezione automatica DIVANI & LETTI (regola non leggibile via API): aggiungere la condizione dall'admin.
