@@ -84,3 +84,10 @@ Da decidere/servono dati: descrizione del Fusore (testo da hobby, servono le spe
 e su 10 articoli (materasso Catalani, pouf, taglierina Bosch, graffatrice, punti, forbici, aghi, velcro);
 immagine "promozione speciale" della collezione; Palmdale, seconda finitura troncata (rimandato dall'utente; colore impostato a Marrone + Nero); descrizioni Actona
 in contraddizione: Madison, opzione Size 1/2.
+
+### Redirect sistemati (01/12, sera)
+- 27 lampade/paralumi (compresa lampada-eresia) -> /collections/complementi-actona (il negozio non vende più lampade).
+- 5 tappeti archiviati -> /search?q=tappeto (non esiste una collezione Tappeti; i tappeti attivi sono Harmony, Macramè, Cosy, Verona).
+- moquette, moquette-glamour, -dolcevita, -eros -> /products/moquette-oceania.
+- taglierina-bosch e taglierina-bosh -> entrambi /products/taglierina-bosch-kit-completo.
+- In corso: riscrittura delle descrizioni duplicate (divani, tessuti auto, tappeti, oscuranti, bastoni), con verifica prima di pubblicarle.
