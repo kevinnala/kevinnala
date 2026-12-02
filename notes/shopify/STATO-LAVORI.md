@@ -132,3 +132,9 @@ in contraddizione: Madison, opzione Size 1/2.
 - 02/12 FATTO: Actona prima foto = mobile intero su 79 prodotti (solo riordino). Titoli maiuscoli/asterisco corretti su 27 prodotti (handle invariati). Foto Gemini staccate: 2 Lodi + 1 Naxos 130 (file restano in Contenuti > File). Morella-Roger senza stellina, lasciata. Descrizione materasso Aloe senza frasi mediche.
 - 02/12 FATTO: nomi colore "Nome + codice" su 1.444 valori di 99 prodotti (solo productOptionUpdate; varianti/prezzi invariati). 102 valori restano numerici: oscuranti (Rumba 24, Soundproof 21, Kairo 24, Plain 25, Manhattan 12, Maldivas 22, Lanzarote 7), Voyager Plain, Barbados, e alcuni con foto variante sfalsata (Eagle/Ilios 2, Velvet 2006, Cross, Chester, Memory, Bahama, Korsyka, Loneta, Rumba). Servono foto campioni o nomi fornitore.
 - 02/12 FATTO: card "scheda" (247) e "misure" (32) caricate in fondo alla galleria, senza fascia negozio. 29 prodotti saltati per descrizione troppo povera.
+- 02/12 FATTO (Decisione 1, approvata due volte): pubblicato il tema "Ariel Italia — Bozza scheda e carrello mobile" (199253983558).
+  Barra d'acquisto fissa su mobile, spedizione 15 € in scheda e carrello (impostazione unica "Ariel – Spedizione"),
+  colori in griglia, WhatsApp +39, validazione calcolatore. Tema precedente 199155253574 conservato per ripristino.
+  Controllo risultati ~4/01/2027 (mobile Italia, solo umani). Da fare: link WhatsApp senza 39 nella descrizione Cordoba Luxe.
+- 02/12: costi d'acquisto. Il titolare conferma che l'ultimo costo del gestionale è IVA compresa: caricamento v4 (costo/1,22) in corso.
+  Prezzi di vendita MAI modificati senza consenso esplicito.
