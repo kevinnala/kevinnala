@@ -138,3 +138,5 @@ in contraddizione: Madison, opzione Size 1/2.
   Controllo risultati ~4/01/2027 (mobile Italia, solo umani). Da fare: link WhatsApp senza 39 nella descrizione Cordoba Luxe.
 - 02/12: costi d'acquisto. Il titolare conferma che l'ultimo costo del gestionale è IVA compresa: caricamento v4 (costo/1,22) in corso.
   Prezzi di vendita MAI modificati senza consenso esplicito.
+- 02/12: costi d'acquisto v4 (ultimo costo gestionale /1,22, netto IVA) caricati su 946 varianti, verificati 946/946 senza discrepanze (~71% del fatturato 12 mesi coperto). Nessun prezzo di vendita modificato.
+- 02/12: link WhatsApp senza prefisso 39 corretto in 15 descrizioni di similpelle (Cordoba Luxe + 14), verificato da Shopify.
