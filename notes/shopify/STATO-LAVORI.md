@@ -128,3 +128,5 @@ in contraddizione: Madison, opzione Size 1/2.
   ~16 principali che sono campionari/disegni/solo tessuto; ragione sociale/indirizzo/telefono diversi tra footer, recapiti e note legali;
   FAQ spedizione 12,50 € in ogni scheda ma tariffa Shopify 15 €.
 - IN CORSO (02/12): correzioni Google approvate: prima foto Actona = mobile intero; titoli maiuscoli/asterisco; foto IA con stellina Gemini; descrizione materasso Aloe; nomi colore al posto dei numeri (103 prodotti). Ripreso dopo riavvio anche il caricamento immagini scheda/misure.
+- 02/12: spedizione decisa 15 € (Italia). Tariffa Shopify già 15/20/40; policy senza 12,50. FAQ scheda prodotto (templates/product.json) corretta a 15 € e salvata: da pubblicare con ok del titolare.
+- 02/12 FATTO: Actona prima foto = mobile intero su 79 prodotti (solo riordino). Titoli maiuscoli/asterisco corretti su 27 prodotti (handle invariati). Foto Gemini staccate: 2 Lodi + 1 Naxos 130 (file restano in Contenuti > File). Morella-Roger senza stellina, lasciata. Descrizione materasso Aloe senza frasi mediche.
