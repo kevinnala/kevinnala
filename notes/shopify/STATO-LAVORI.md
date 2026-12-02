@@ -127,3 +127,4 @@ in contraddizione: Madison, opzione Size 1/2.
   Gravi: 41 immagini principali < 500 px (obbligo dal 31/01/2027); ~22 immagini principali con loghi/watermark di terzi o screenshot;
   ~16 principali che sono campionari/disegni/solo tessuto; ragione sociale/indirizzo/telefono diversi tra footer, recapiti e note legali;
   FAQ spedizione 12,50 € in ogni scheda ma tariffa Shopify 15 €.
+- IN CORSO (02/12): correzioni Google approvate: prima foto Actona = mobile intero; titoli maiuscoli/asterisco; foto IA con stellina Gemini; descrizione materasso Aloe; nomi colore al posto dei numeri (103 prodotti). Ripreso dopo riavvio anche il caricamento immagini scheda/misure.
