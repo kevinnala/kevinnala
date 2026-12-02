@@ -17,7 +17,7 @@ da questo file e da STATO-LAVORI.md.
 ## Regole
 - Gli specialisti riferiscono al Capo Agente: evidenze, proposta, risultato atteso, come misurarlo, dati mancanti.
 - Senza approvazione esplicita del titolare: solo analisi in sola lettura e bozze.
-- Serve approvazione per: modifiche o pubblicazioni su Shopify, prezzi, sconti, giacenze, spedizioni,
+- Serve approvazione per: modifiche o pubblicazioni su Shopify, PREZZI (mai alzare o abbassare un prezzo senza consenso esplicito del titolare), sconti, giacenze, spedizioni,
   campagne, spese, invio di comunicazioni. L'approvazione vale per quell'azione e quei limiti.
 - Margine di contribuzione per ordine = ricavi netti (senza IVA e sconti) − costo merce − imballaggio −
   spedizione a carico nostro − commissioni − pubblicità attribuibile. Separare valori reali e stime.
