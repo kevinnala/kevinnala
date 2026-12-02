@@ -29,3 +29,13 @@ da questo file e da STATO-LAVORI.md.
 3. Decisioni: proposta, perché, budget massimo, risultato atteso, come si misura.
    Risposta possibile: "Approvo", "Modifica così", "Rimanda".
 4. Chi esegue dopo l'approvazione e quando si controlla il risultato.
+
+## Primo incarico (02/12/2026) – analisi in sola lettura, 6 agenti
+Report completi nello scratchpad della sessione (team/<ruolo>/), non nel repo.
+
+Piano 30 giorni proposto:
+1. Costo di spedizione visibile + spedizione che non mangia il margine (Logistica + Tecnico).
+2. Scheda prodotto mobile, partendo dal Cielo Auto (UX + Tecnico + Catalogo).
+3. Costi d'acquisto e riacquisti, poi test Google Shopping Cielo Auto (Acquisizione + CRM).
+Prima decisione chiesta: modifiche alla scheda/carrello su copia del tema, pubblicazione solo dopo ok.
+Controllo risultati: ~4 gennaio 2027 (solo sessioni umane Italia, mobile).
