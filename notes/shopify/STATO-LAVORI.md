@@ -141,3 +141,4 @@ in contraddizione: Madison, opzione Size 1/2.
 - 02/12: costi d'acquisto v4 (ultimo costo gestionale /1,22, netto IVA) caricati su 946 varianti, verificati 946/946 senza discrepanze (~71% del fatturato 12 mesi coperto). Nessun prezzo di vendita modificato.
 - 02/12: link WhatsApp senza prefisso 39 corretto in 15 descrizioni di similpelle (Cordoba Luxe + 14), verificato da Shopify.
 - 02/12: il titolare ha chiesto di accantonare: prezzi graffette INOX (restano invariati) e richiesta dati (listino corriere, peso rotoli, costo gommapiuma, codici Cartex). Non riproporre salvo sua richiesta.
+- 03/12: Search Console: ~97% dei 404 erano URL delle lingue rimosse (/de /nl /fr /es /it-de /it-es). Creati 7.236 redirect verso la versione italiana (import Shopify, 0 errori). Da misurare: 404 in Search Console nelle 4-6 settimane. In attesa conferma titolare per ~12 prodotti/pagine eliminati.
