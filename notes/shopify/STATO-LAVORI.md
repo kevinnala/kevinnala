@@ -147,3 +147,5 @@ in contraddizione: Madison, opzione Size 1/2.
   Formati decisi: pacchetti 2-3-4 m (Italia ed estero) e rotoli 10/20/30/60 m (solo Italia). SKU Amazon ricavati da quelli del sito (ARL-CA-<cifre finali>-<n>M, ARL-CAR<m>-<cifre finali>).
   Marchio Ariel Italia registrato: valutare il Registro dei marchi Amazon prima dell'esenzione GTIN. Fogli di preparazione e margini nello scratchpad, non nel repo.
   Aperti: prezzi Amazon (decide il titolare), larghezza del vellutino, costo spedizione per pacchetto, categoria Amazon.
+- 04/12 Amazon (seguito): imballo pacchetti = cartone 50x30x20, 1,5 kg (4 m), che per Amazon è "fuori misura piccolo". Logistica di Amazon in Italia conviene solo se il proprio corriere costa più di circa 9,30 € a pacco; dal magazzino italiano verso DE/FR/ES (EFN) circa in pari, quindi no. USA solo con FBA + spedizioniere sdoganato (marchio USPTO, account Nord America): rimandato.
+  In attesa del tariffario GLS (Italia + UE) per il collo 50x30x20 1,5 kg. Carta e conto: Amex attiva, conto corrente in verifica; creazione annunci bloccata finché la carta non è convalidata (fino a 24 h).
