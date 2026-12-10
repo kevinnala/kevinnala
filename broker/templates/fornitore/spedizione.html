@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
+{% block corpo %}
+<h1>Spedizione {{ s.tracking }} {{ stato_badge(s.stato) }}</h1>
+<table>
+<tr><th>Prodotto (vostro nome)</th><th>Vostro codice</th><th class="num">Quantita</th><th class="num">Prezzo</th><th class="num">Totale</th></tr>
+{% for r in righe %}<tr><td>{{ r.nome_fornitore }}{% if r.campione %} <span class="badge b-info">campione</span>{% endif %}</td><td>{{ r.codice_fornitore or '' }}</td>
+<td class="num">{{ r.quantita }} {{ r.unita }}</td><td class="num">{{ r.prezzo_fornitore|euro }}</td><td class="num">{{ (r.prezzo_fornitore * r.quantita)|euro }}</td></tr>{% endfor %}
+</table>
+<div class="card" style="margin-top:16px">
+  Pagamento: <b>{{ pagamento.importo|euro }}</b> {{ stato_badge(pagamento.stato) }}
+  <p class="piccolo">Il pagamento si sblocca quando il cliente conferma la ricezione della merce, ed e saldato entro i termini del contratto.</p>
+</div>
+{% if s.stato == 'da_preparare' %}
+<form method="post" class="card">{{ csrf_input() }}
+  <b>Preparazione</b>
+  <ol><li>Imballa la merce senza documenti o materiale con il vostro marchio o i vostri contatti.</li>
+      <li>Stampa l'etichetta e applicala su ogni collo.</li>
+      <li>Conferma: organizzeremo il ritiro.</li></ol>
+  <a class="btn btn-sec" href="{{ url_for('etichetta', sid=s.id, tratta='ritiro') }}" target="_blank">Stampa etichetta con QR</a>
+  <label>Numero di colli</label><input type="number" name="colli" min="1" value="{{ s.colli }}" style="max-width:120px">
+  <button class="btn-ok">Merce pronta per il ritiro</button>
+</form>
+{% else %}<a class="btn btn-sec" href="{{ url_for('etichetta', sid=s.id, tratta='ritiro') }}" target="_blank">Ristampa etichetta</a>{% endif %}
+{% endblock %}

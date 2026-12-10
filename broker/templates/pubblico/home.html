@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "_macro.html" import card_prodotto with context %}
+{% block corpo %}
+<div class="hero">
+  <h1>Forniture all'ingrosso da produttori europei verificati</h1>
+  <p>Un solo interlocutore per acquistare in tutta Europa: selezioniamo fornitori con documenti verificati,
+  controlliamo la merce nel nostro magazzino e la consegniamo noi alla tua azienda. Tracciamento in tempo reale su ogni spedizione.</p>
+  <a class="btn btn-acc" href="{{ url_for('catalogo') }}">Sfoglia il catalogo</a>
+  {% if not utente %}<a class="btn btn-sec" href="{{ url_for('registrati', tipo='cliente') }}">Registra la tua azienda</a>{% endif %}
+</div>
+<div class="passi">
+  <div><b>1</b>Ordini al prezzo indicato, IVA esclusa, rispettando le quantita minime.</div>
+  <div><b>2</b>Il produttore prepara la merce e la invia al nostro magazzino.</div>
+  <div><b>3</b>Controlliamo la conformita di ogni collo prima della partenza.</div>
+  <div><b>4</b>Consegniamo noi: segui la spedizione con il codice di tracking.</div>
+</div>
+<h2>Categorie</h2>
+<div class="cat">
+{% for c in categorie %}<a href="{{ url_for('catalogo', cat=c.slug) }}">{{ c.nome }} ({{ c.n }})</a>{% endfor %}
+</div>
+<h2>Ultimi prodotti</h2>
+<div class="griglia">{% for p in prodotti %}{{ card_prodotto(p) }}{% else %}<p>Nessun prodotto pubblicato.</p>{% endfor %}</div>
+{% endblock %}

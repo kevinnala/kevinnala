@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
+{% block corpo %}
+<h1>Scanner spedizioni</h1>
+<div class="card">
+  <p>Inquadra il QR dell'etichetta con la fotocamera del telefono: si apre direttamente la scheda della spedizione.
+  In alternativa scrivi o leggi con il lettore barcode il codice di tracking.</p>
+  <form method="post" class="filtri">{{ csrf_input() }}
+    <input name="codice" placeholder="TRK..." autofocus required style="min-width:260px;font-size:1.2rem">
+    <button style="margin:0">Apri</button>
+  </form>
+</div>
+<h2>Spedizioni da lavorare</h2>
+<table><tr><th>Tracking</th><th>Ordine</th><th>Colli</th><th>Stato</th><th>Ultimo aggiornamento</th></tr>
+{% for s in spedizioni %}<tr><td><a href="{{ url_for('scan_spedizione', token=s.token_scan) }}">{{ s.tracking }}</a></td><td>{{ s.ordine }}</td>
+<td>{{ s.colli }}</td><td>{{ stato_badge(s.stato) }}</td><td>{{ s.aggiornato }}</td></tr>
+{% else %}<tr><td colspan="5">Nulla da lavorare.</td></tr>{% endfor %}
+</table>
+{% endblock %}

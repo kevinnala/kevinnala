@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}
+{% block corpo %}
+<h1>Fornitori</h1>
+<div class="cat">{% for s in [None,'in_verifica','approvato','bozza','rifiutato','sospeso'] %}
+<a href="{{ url_for('admin_fornitori', stato=s) }}" class="{{ 'att' if stato == s }}">{{ (s or 'tutti')|replace('_',' ') }}</a>{% endfor %}</div>
+<table><tr><th>Ragione sociale</th><th>P.IVA</th><th>VIES</th><th>Sede</th><th class="num">Doc.</th><th class="num">Prodotti</th><th>Stato</th></tr>
+{% for f in fornitori %}
+<tr><td><a href="{{ url_for('admin_fornitore', fid=f.id) }}">{{ f.ragione_sociale }}</a><br><span class="piccolo">{{ f.email }}</span></td>
+<td>{{ f.paese }}{{ f.piva }}</td><td>{{ stato_badge(f.vies_esito) }}</td><td>{{ f.citta or '' }} {{ f.regione or '' }}</td>
+<td class="num">{{ f.n_doc }}</td><td class="num">{{ f.n_prod }}</td><td>{{ stato_badge(f.stato) }}</td></tr>
+{% else %}<tr><td colspan="7">Nessun fornitore.</td></tr>{% endfor %}
+</table>
+{% endblock %}

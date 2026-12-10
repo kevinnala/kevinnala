@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
+{% block corpo %}
+<h1>Azienda e documenti {{ stato_badge(f.stato) }}</h1>
+<div class="due">
+<form method="post" class="card">{{ csrf_input() }}
+  <h2 style="margin-top:0">Dati aziendali</h2>
+  {% set bloccato = f.stato == 'approvato' %}
+  <label>Ragione sociale</label><input name="ragione_sociale" value="{{ f.ragione_sociale }}" {{ 'readonly' if bloccato }} required>
+  <div class="riga">
+    <div><label>Paese</label><input value="{{ PAESI[f.paese] }}" readonly></div>
+    <div><label>Partita IVA</label><input value="{{ f.paese }}{{ f.piva }}" readonly></div>
+  </div>
+  <p class="piccolo">Verifica VIES: {{ stato_badge(f.vies_esito) }}</p>
+  <label>Sede legale (indirizzo)</label><input name="indirizzo" value="{{ f.indirizzo or '' }}" required>
+  <div class="riga">
+    <div><label>Citta</label><input name="citta" value="{{ f.citta or '' }}" required></div>
+    <div><label>CAP</label><input name="cap" value="{{ f.cap or '' }}"></div>
+    <div><label>Regione / provincia</label><input name="regione" value="{{ f.regione or '' }}" placeholder="mostrata ai clienti come zona di origine"></div>
+  </div>
+  <label>Legale rappresentante</label><input name="legale_rappresentante" value="{{ f.legale_rappresentante or '' }}">
+  <div class="riga">
+    <div><label>PEC</label><input name="pec" value="{{ f.pec or '' }}"></div>
+    <div><label>Telefono</label><input name="telefono" value="{{ f.telefono or '' }}"></div>
+  </div>
+  <label>IBAN per i pagamenti</label><input name="iban" value="{{ f.iban or '' }}">
+  {% if not bloccato %}<button>Salva dati</button>{% endif %}
+</form>
+<div>
+  <div class="card">
+    <h2 style="margin-top:0">Documenti di verifica</h2>
+    <p class="piccolo">Obbligatori: visura camerale recente, documento d'identita del legale rappresentante, certificato di attribuzione della P.IVA.
+    I documenti sono visibili solo al nostro staff.</p>
+    <table>{% for d in docs %}<tr><td>{{ TIPI_DOC[d.tipo] }}<br><span class="piccolo">{{ d.nome_originale }} · {{ d.caricato }}</span></td><td>{{ stato_badge(d.stato) }}</td></tr>
+    {% else %}<tr><td>Nessun documento caricato.</td></tr>{% endfor %}</table>
+    <form method="post" action="{{ url_for('fornitore_documenti') }}" enctype="multipart/form-data">{{ csrf_input() }}
+      <label>Tipo di documento</label>
+      <select name="tipo">{% for k, v in TIPI_DOC.items() %}<option value="{{ k }}" {{ 'selected' if mancanti and k == mancanti[0] }}>{{ v }}</option>{% endfor %}</select>
+      <label>File (PDF, JPG, PNG)</label><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" required>
+      <button class="btn-sec">Carica documento</button>
+    </form>
+  </div>
+  {% if f.stato in ('bozza', 'rifiutato') %}
+  <form method="post" action="{{ url_for('fornitore_invia_verifica') }}" class="card">{{ csrf_input() }}
+    <b>Pronto?</b> Invia la richiesta di verifica al nostro staff.
+    <button class="btn-acc">Invia per la verifica</button>
+  </form>{% endif %}
+</div>
+</div>
+{% endblock %}

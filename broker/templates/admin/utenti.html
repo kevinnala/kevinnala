@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}
+{% block corpo %}
+<h1>Staff e magazzino</h1>
+<table><tr><th>Email</th><th>Ruolo</th><th>Creato</th></tr>
+{% for u in utenti %}<tr><td>{{ u.email }}</td><td>{{ u.ruolo }}</td><td>{{ u.creato }}</td></tr>{% endfor %}</table>
+<form method="post" class="card" style="max-width:600px;margin-top:16px">{{ csrf_input() }}
+  <h2 style="margin-top:0">Nuovo utente</h2>
+  <div class="riga"><div><label>Email</label><input type="email" name="email" required></div>
+  <div><label>Password</label><input type="password" name="password" minlength="8" required></div>
+  <div><label>Ruolo</label><select name="ruolo"><option value="magazzino">Magazzino / autista</option><option value="admin">Amministratore</option></select></div></div>
+  <button>Crea</button>
+</form>
+{% endblock %}

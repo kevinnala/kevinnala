@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}
+{% block corpo %}
+<h1>I miei prodotti</h1>
+<a class="btn" href="{{ url_for('fornitore_prodotto') }}">+ Nuovo prodotto</a>
+<a class="btn btn-sec" href="{{ url_for('fornitore_importa') }}">Importa listino (Excel, CSV, JSON)</a>
+<table style="margin-top:16px">
+<tr><th></th><th>Prodotto</th><th>Categoria</th><th class="num">Tuo prezzo</th><th class="num">Min.</th><th class="num">Disp.</th><th>Campioni</th><th>Stato</th></tr>
+{% for p in prodotti %}
+<tr>
+  <td>{% if p.foto %}<img src="{{ url_for('media', nome=p.foto) }}" style="width:56px;height:42px;object-fit:cover;border-radius:4px">{% endif %}</td>
+  <td><a href="{{ url_for('fornitore_prodotto', pid=p.id) }}">{{ p.nome_fornitore }}</a><br><span class="piccolo">{{ p.codice_fornitore or '' }}</span></td>
+  <td>{{ p.categoria or '—' }}</td>
+  <td class="num">{{ p.prezzo_fornitore|euro }} / {{ p.unita }}</td>
+  <td class="num">{{ p.quantita_minima }}</td><td class="num">{{ p.disponibilita }}</td>
+  <td>{{ p.campioni }}</td><td>{{ stato_badge(p.stato) }}</td>
+</tr>
+{% else %}<tr><td colspan="8">Nessun prodotto: aggiungine uno o importa il listino.</td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
+{% block corpo %}
+<h1>{{ p.nome_fornitore }} {{ stato_badge(p.stato) }}</h1>
+<div class="due">
+<div class="card">
+  <h2 style="margin-top:0">Dati del fornitore (interni)</h2>
+  <table>
+    <tr><th>Fornitore</th><td><a href="{{ url_for('admin_fornitore', fid=p.fornitore_id) }}">{{ p.ragione_sociale }}</a> {{ stato_badge(p.stato_fornitore) }}</td></tr>
+    <tr><th>Codice fornitore</th><td>{{ p.codice_fornitore or '—' }}</td></tr>
+    <tr><th>Prezzo fornitore</th><td>{{ p.prezzo_fornitore|euro }} / {{ p.unita }}</td></tr>
+    <tr><th>Min. / Disp.</th><td>{{ p.quantita_minima }} / {{ p.disponibilita }} {{ p.unita }}</td></tr>
+    <tr><th>Peso</th><td>{{ p.peso_kg }} kg</td></tr>
+    <tr><th>Campioni</th><td>{{ p.campioni }} {% if p.campioni == 'pagamento' %}({{ p.prezzo_campione|euro }}){% endif %}</td></tr>
+    <tr><th>Spedisce in</th><td>{{ p.paesi_spedizione }}</td></tr>
+  </table>
+  <p>{{ p.descrizione or '' }}</p>
+  <div class="miniature">{% for f in foto %}<img src="{{ url_for('media', nome=f.file) }}">{% endfor %}</div>
+  <p class="piccolo">Controlla che foto e descrizione non contengano marchi, nomi o contatti del fornitore.</p>
+</div>
+<form method="post" class="card">{{ csrf_input() }}
+  <h2 style="margin-top:0">Scheda pubblica</h2>
+  <label>Nome pubblico (univoco)</label>
+  <input name="nome_pubblico" value="{{ p.nome_pubblico or '' }}">
+  <p class="piccolo">Codice pubblico: <b>{{ p.codice_pubblico or 'da generare' }}</b>
+  <button name="azione" value="genera_nome" class="btn-sec" style="margin:0 0 0 8px;padding:3px 10px" formnovalidate>Genera nome e codice</button></p>
+  <label>Descrizione pubblica</label>
+  <textarea name="descrizione_pubblica">{{ p.descrizione_pubblica if p.descrizione_pubblica is not none else (p.descrizione or '') }}</textarea>
+  <div class="riga">
+    <div><label>Categoria</label><select name="categoria_id"><option value="">—</option>
+      {% for c in categorie %}<option value="{{ c.id }}" {{ 'selected' if p.categoria_id == c.id }}>{{ c.nome }}</option>{% endfor %}</select></div>
+    <div><label>Provvigione % (vuoto = categoria/generale)</label><input name="provvigione" value="{{ p.provvigione if p.provvigione is not none else '' }}"></div>
+  </div>
+  <p>Provvigione applicata: <b>{{ perc }}%</b> → prezzo al cliente <b>{{ prezzo|euro }}</b> / {{ p.unita }}
+  <span class="piccolo">(guadagno {{ (prezzo - p.prezzo_fornitore)|euro }} per unita)</span></p>
+  <label>Note interne</label><textarea name="note_admin">{{ p.note_admin or '' }}</textarea>
+  <button name="azione" value="salva" class="btn-sec">Salva</button>
+  <button name="azione" value="pubblica" class="btn-ok">Salva e pubblica</button>
+  <button name="azione" value="rifiutato" class="btn-err">Rifiuta</button>
+  <button name="azione" value="sospeso" class="btn-sec">Sospendi</button>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block corpo %}
+<p class="noprint"><button onclick="window.print()">Stampa</button> Formato 100×150 mm. Stampane una per ogni collo ({{ s.colli }}).</p>
+<div class="etichetta">
+  <h3>{{ NOME }} B2B · {{ 'RITIRO PER MAGAZZINO' if tratta == 'ritiro' else 'CONSEGNA' }}</h3>
+  <div class="blocco">
+    <b>Mittente</b><br>
+    {% if tratta == 'ritiro' %}Rif. fornitore F{{ '%04d'|format(f.id) }}<br>{{ f.indirizzo or '' }}<br>{{ f.cap or '' }} {{ f.citta or '' }} ({{ f.paese }})
+    {% else %}{{ NOME }} B2B<br>{{ magazzino }}{% endif %}
+  </div>
+  <div class="blocco">
+    <b>Destinatario</b><br>
+    {% if tratta == 'ritiro' %}<span style="font-size:13pt">{{ NOME }} B2B – {{ magazzino }}</span><br>Reparto controllo conformita
+    {% else %}<span style="font-size:12pt">{{ o.indirizzo_consegna }}</span>{% endif %}
+  </div>
+  <div class="blocco">
+    <img src="{{ url_for('qr', token=s.token_scan) }}" alt="QR">
+    <div class="trk">{{ s.tracking }}</div>
+    <div style="text-align:center">Ordine {{ o.codice }} · Colli {{ s.colli }} · {{ '%.1f'|format(s.peso_kg) }} kg</div>
+  </div>
+</div>
+{% endblock %}

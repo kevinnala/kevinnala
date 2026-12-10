@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
+{% block corpo %}
+<h1>{{ 'Modifica prodotto' if p else 'Nuovo prodotto' }} {% if p %}{{ stato_badge(p.stato) }}{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="card">{{ csrf_input() }}
+  <div class="riga">
+    <div><label>Nome del prodotto</label><input name="nome_fornitore" value="{{ p.nome_fornitore if p }}" required></div>
+    <div><label>Vostro codice articolo</label><input name="codice_fornitore" value="{{ p.codice_fornitore or '' if p }}"></div>
+    <div><label>Categoria</label><select name="categoria_id"><option value="">—</option>
+      {% for c in categorie %}<option value="{{ c.id }}" {{ 'selected' if p and p.categoria_id == c.id }}>{{ c.nome }}</option>{% endfor %}</select></div>
+  </div>
+  <label>Descrizione tecnica</label><textarea name="descrizione">{{ p.descrizione or '' if p }}</textarea>
+  <div class="riga">
+    <div><label>Prezzo unitario (EUR, IVA escl.)</label><input type="number" step="0.01" min="0.01" name="prezzo_fornitore" value="{{ p.prezzo_fornitore if p }}" required></div>
+    <div><label>Unita di vendita</label><input name="unita" value="{{ p.unita if p else 'pz' }}" placeholder="pz, kg, cartone, pallet..."></div>
+    <div><label>Quantita minima spedibile</label><input type="number" min="1" name="quantita_minima" value="{{ p.quantita_minima if p else 1 }}" required></div>
+    <div><label>Disponibilita</label><input type="number" min="0" name="disponibilita" value="{{ p.disponibilita if p else 0 }}" required></div>
+  </div>
+  <div class="riga">
+    <div><label>Peso per unita imballata (kg)</label><input type="number" step="0.01" min="0" name="peso_kg" value="{{ p.peso_kg if p else '' }}" required></div>
+    <div><label>Giorni di preparazione</label><input type="number" min="0" name="giorni_preparazione" value="{{ p.giorni_preparazione if p else 3 }}"></div>
+    <div><label>Paesi in cui potete spedire</label><input name="paesi_spedizione" value="{{ p.paesi_spedizione if p else 'UE' }}"></div>
+  </div>
+  <div class="riga">
+    <div><label>Campioni</label><select name="campioni">
+      {% for k, v in [('no','Non disponibili'),('gratis','Gratuiti'),('pagamento','A pagamento')] %}<option value="{{ k }}" {{ 'selected' if p and p.campioni == k }}>{{ v }}</option>{% endfor %}</select></div>
+    <div><label>Prezzo del campione (se a pagamento)</label><input type="number" step="0.01" min="0" name="prezzo_campione" value="{{ p.prezzo_campione if p else 0 }}"></div>
+  </div>
+  <label>Foto (puoi selezionarne piu di una)</label>
+  <input type="file" name="foto" accept="image/*" multiple>
+  <p class="piccolo">Le foto vengono ripulite dai metadati. Non inserire loghi, marchi o contatti: i prodotti con riferimenti al fornitore non vengono pubblicati.</p>
+  {% if foto %}<div class="miniature">{% for f in foto %}<img src="{{ url_for('media', nome=f.file) }}">{% endfor %}</div>{% endif %}
+  <button>Salva prodotto</button>
+</form>
+{% endblock %}

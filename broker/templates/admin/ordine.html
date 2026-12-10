@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
+{% block corpo %}
+<h1>Ordine {{ o.codice }} {{ stato_badge(o.stato) }}</h1>
+<p>{{ o.ragione_sociale }} · {{ o.paese }}{{ o.piva }} {{ stato_badge(o.vies_esito) }} · pagamento: {{ o.metodo_pagamento }} · PIN consegna {{ o.pin_consegna }}</p>
+{% if o.stato == 'in_attesa_pagamento' %}
+<form method="post" class="card">{{ csrf_input() }}
+  <button name="azione" value="pagato" class="btn-ok">Pagamento ricevuto: avvia l'ordine</button>
+  <button name="azione" value="annulla" class="btn-err">Annulla ordine</button>
+</form>{% endif %}
+<table>
+<tr><th>Prodotto</th><th>Fornitore</th><th class="num">Qta</th><th class="num">Costo forn.</th><th class="num">Prezzo vendita</th><th class="num">Provv. %</th><th class="num">Guadagno</th></tr>
+{% for r in righe %}<tr><td>{{ r.nome_pubblico }}{% if r.campione %} <span class="badge b-info">campione</span>{% endif %}<br><span class="piccolo">{{ r.nome_fornitore }}</span></td>
+<td>{{ r.ragione_sociale }}</td><td class="num">{{ r.quantita }} {{ r.unita }}</td><td class="num">{{ r.prezzo_fornitore|euro }}</td><td class="num">{{ r.prezzo_vendita|euro }}</td>
+<td class="num">{{ r.provvigione }}</td><td class="num">{{ ((r.prezzo_vendita - r.prezzo_fornitore) * r.quantita)|euro }}</td></tr>{% endfor %}
+<tr><td colspan="6" class="num">Merce / Spedizione / IVA ({{ o.regime_iva }})</td><td class="num">{{ o.imponibile_merce|euro }} / {{ o.spedizione|euro }} / {{ o.iva|euro }}</td></tr>
+<tr><td colspan="6" class="num"><b>Totale incassato · Provvigione</b></td><td class="num"><b>{{ o.totale|euro }} · {{ margine|euro }}</b></td></tr>
+</table>
+<h2>Spedizioni</h2>
+<table><tr><th>Tracking</th><th>Fornitore</th><th>Stato</th><th class="num">Da pagare al fornitore</th><th>Pagamento</th><th></th></tr>
+{% for s in spedizioni %}<tr><td>{{ s.tracking }}</td><td>{{ s.ragione_sociale }}</td><td>{{ stato_badge(s.stato) }}</td><td class="num">{{ (s.importo or 0)|euro }}</td>
+<td>{{ stato_badge(s.stato_pag) }}</td><td><a href="{{ url_for('scan_spedizione', token=s.token_scan) }}">Gestisci</a></td></tr>
+{% else %}<tr><td colspan="6">Le spedizioni vengono create quando l'ordine risulta pagato.</td></tr>{% endfor %}
+</table>
+<p class="piccolo">Consegna a: {{ o.indirizzo_consegna }}</p>
+{% endblock %}

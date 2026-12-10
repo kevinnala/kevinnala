@@ -1,0 +1,19 @@
+{% macro csrf_input() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% macro stato_badge(s) -%}
+{%- set cls = {'approvato':'b-ok','pubblicato':'b-ok','consegnata':'b-ok','consegnato':'b-ok','pagato':'b-ok','conforme':'b-ok','valida':'b-ok','valido':'b-ok',
+ 'rifiutato':'b-err','non_conforme':'b-err','sospeso':'b-err','non valida':'b-err','non_valido':'b-err','annullato':'b-err','reso_fornitore':'b-err',
+ 'in_verifica':'b-warn','in_revisione':'b-warn','da_preparare':'b-warn','in_attesa_pagamento':'b-warn','da_pagare':'b-warn','bloccato':'b-info','da_controllare':'b-warn','non verificata':'b-warn'}.get(s, 'b-info') -%}
+<span class="badge {{ cls }}">{{ STATI[s][0] if s in STATI else (s or '—')|replace('_',' ') }}</span>
+{%- endmacro %}
+{% macro card_prodotto(p) %}
+<a class="prod" href="{{ url_for('prodotto', codice=p.codice_pubblico) }}">
+  {% if p.foto %}<img src="{{ url_for('media', nome=p.foto) }}" alt="">{% else %}<div class="nofoto">Nessuna foto</div>{% endif %}
+  <div class="corpo">
+    <span class="piccolo">{{ p.categoria }} · {{ p.codice_pubblico }}</span>
+    <span class="nome">{{ p.nome_pubblico }}</span>
+    <span class="prezzo">{{ p.prezzo|euro }} <span class="piccolo">/ {{ p.unita }} + IVA</span></span>
+    <span class="piccolo">Minimo {{ p.quantita_minima }} {{ p.unita }} · Origine: {{ p.origine }}</span>
+    {% if p.campioni != 'no' %}<span><span class="badge b-info">Campioni {{ 'gratuiti' if p.campioni == 'gratis' else 'a pagamento' }}</span></span>{% endif %}
+  </div>
+</a>
+{% endmacro %}

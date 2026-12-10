@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titolo %}{{ NOME }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="{{ url_for('home') }}">{{ NOME }}<span> B2B</span></a>
+  <nav class="menu">
+  {% if utente and utente.ruolo == 'admin' %}
+    <a href="{{ url_for('admin_home') }}">Pannello</a>
+    <a href="{{ url_for('admin_fornitori') }}">Fornitori</a>
+    <a href="{{ url_for('admin_prodotti') }}">Prodotti</a>
+    <a href="{{ url_for('admin_categorie') }}">Categorie</a>
+    <a href="{{ url_for('admin_ordini') }}">Ordini</a>
+    <a href="{{ url_for('admin_spedizioni') }}">Spedizioni</a>
+    <a href="{{ url_for('admin_pagamenti') }}">Pagamenti fornitori</a>
+    <a href="{{ url_for('scan_home') }}">Scanner</a>
+    <a href="{{ url_for('admin_impostazioni') }}">Impostazioni</a>
+  {% elif utente and utente.ruolo == 'fornitore' %}
+    <a href="{{ url_for('fornitore_home') }}">Riepilogo</a>
+    <a href="{{ url_for('fornitore_profilo') }}">Azienda e documenti</a>
+    <a href="{{ url_for('fornitore_prodotti') }}">Prodotti</a>
+    <a href="{{ url_for('fornitore_importa') }}">Importa listino</a>
+    <a href="{{ url_for('fornitore_spedizioni') }}">Ordini da spedire</a>
+    <a href="{{ url_for('fornitore_pagamenti') }}">Pagamenti</a>
+  {% elif utente and utente.ruolo == 'magazzino' %}
+    <a href="{{ url_for('scan_home') }}">Scanner spedizioni</a>
+  {% else %}
+    <a href="{{ url_for('catalogo') }}">Catalogo</a>
+    <a href="{{ url_for('tracking') }}">Traccia spedizione</a>
+    {% if utente and utente.ruolo == 'cliente' %}<a href="{{ url_for('cliente_ordini') }}">I miei ordini</a>{% endif %}
+  {% endif %}
+  </nav>
+  <div class="destra">
+  {% if utente %}
+    {% if utente.ruolo == 'cliente' %}<a href="{{ url_for('carrello') }}">Carrello ({{ n_carrello }})</a>{% endif %}
+    <span>{{ utente.email }}</span><a href="{{ url_for('logout') }}">Esci</a>
+  {% else %}
+    <a href="{{ url_for('login') }}">Accedi</a>
+    <a href="{{ url_for('registrati', tipo='cliente') }}">Registra la tua azienda</a>
+    <a href="{{ url_for('registrati', tipo='fornitore') }}">Diventa fornitore</a>
+  {% endif %}
+  </div>
+</div></header>
+<main>
+{% with messaggi = get_flashed_messages(with_categories=true) %}
+  {% for cat, m in messaggi %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+{% endwith %}
+{% block corpo %}{% endblock %}
+</main>
+</body>
+</html>

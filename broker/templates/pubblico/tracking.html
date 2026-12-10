@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titolo %}Traccia spedizione · {{ NOME }}{% endblock %}
+{% block corpo %}
+<h1>Traccia la tua spedizione</h1>
+<form class="filtri" method="get">
+  <input name="codice" value="{{ codice }}" placeholder="Codice di tracking (es. TRK...)" style="min-width:300px" required>
+  <button style="margin:0">Cerca</button>
+</form>
+{% if sped %}
+<div class="card">
+  <h2 style="margin-top:0">{{ sped.tracking }}</h2>
+  <p>Stato attuale: <b>{{ STATI[sped.stato][1] }}</b></p>
+  <ul class="timeline">
+  {% for e in eventi %}
+    <li><b>{{ STATI[e.stato][1] }}</b>{% if e.luogo %} · {{ e.luogo }}{% endif %}<br><span class="piccolo">{{ e.quando }}</span></li>
+  {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% endblock %}

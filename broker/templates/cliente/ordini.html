@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}
+{% block corpo %}
+<h1>I miei ordini</h1>
+<table><tr><th>Ordine</th><th>Data</th><th class="num">Totale</th><th>Stato</th></tr>
+{% for o in ordini %}<tr><td><a href="{{ url_for('cliente_ordine', codice=o.codice) }}">{{ o.codice }}</a></td><td>{{ o.creato }}</td>
+<td class="num">{{ o.totale|euro }}</td><td>{{ stato_badge(o.stato) }}</td></tr>
+{% else %}<tr><td colspan="4">Nessun ordine.</td></tr>{% endfor %}
+</table>
+{% endblock %}

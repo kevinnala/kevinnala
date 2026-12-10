@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}
+{% block corpo %}
+<h1>Ordini da spedire</h1>
+<p class="piccolo">Ogni ordine va spedito al nostro magazzino con l'etichetta generata qui. I dati del cliente finale non vengono mai condivisi.</p>
+<table><tr><th>Tracking</th><th>Ordine</th><th>Data</th><th class="num">Importo a te dovuto</th><th>Stato</th><th></th></tr>
+{% for s in spedizioni %}
+<tr><td>{{ s.tracking }}</td><td>{{ s.ordine }}</td><td>{{ s.data_ordine }}</td><td class="num">{{ (s.importo or 0)|euro }}</td>
+<td>{{ stato_badge(s.stato) }}</td><td><a href="{{ url_for('fornitore_spedizione', sid=s.id) }}">Apri</a></td></tr>
+{% else %}<tr><td colspan="6">Nessun ordine.</td></tr>{% endfor %}
+</table>
+{% endblock %}

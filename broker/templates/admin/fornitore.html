@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
+{% block corpo %}
+<h1>{{ f.ragione_sociale }} {{ stato_badge(f.stato) }}</h1>
+<div class="due">
+<div>
+  <div class="card">
+    <table>
+      <tr><th>P.IVA</th><td>{{ f.paese }}{{ f.piva }} {{ stato_badge(f.vies_esito) }}
+        <form method="post" class="inline">{{ csrf_input() }}<button name="azione" value="vies" class="btn-sec" style="margin:0 0 0 8px;padding:3px 10px">Verifica VIES</button></form></td></tr>
+      <tr><th>Sede</th><td>{{ f.indirizzo or '—' }}, {{ f.cap or '' }} {{ f.citta or '' }} ({{ PAESI[f.paese] }})</td></tr>
+      <tr><th>Legale rappr.</th><td>{{ f.legale_rappresentante or '—' }}</td></tr>
+      <tr><th>Contatti</th><td>{{ f.email }} · {{ f.pec or '' }} · {{ f.telefono or '' }}</td></tr>
+      <tr><th>IBAN</th><td>{{ f.iban or '—' }}</td></tr>
+      <tr><th>Registrato</th><td>{{ f.creato }}</td></tr>
+    </table>
+    <p class="piccolo">Controlli consigliati: visura camerale (stato "attiva", oggetto sociale coerente, assenza di procedure concorsuali),
+    corrispondenza tra legale rappresentante e documento, IBAN intestato all'azienda, P.IVA valida in VIES.</p>
+    <form method="post" class="filtri">{{ csrf_input() }}<input type="hidden" name="azione" value="regione">
+      <div><label>Zona di origine mostrata ai clienti</label><input name="regione" value="{{ f.regione or '' }}"></div><button style="margin:0">Salva</button></form>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Documenti</h2>
+    {% if mancanti %}<p class="flash errore">Mancano: {% for m in mancanti %}{{ TIPI_DOC[m] }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+    <table>{% for d in docs %}<tr><td><a href="{{ url_for('admin_documento', did=d.id) }}" target="_blank">{{ TIPI_DOC[d.tipo] }}</a><br><span class="piccolo">{{ d.nome_originale }} · {{ d.caricato }}</span></td>
+      <td>{{ stato_badge(d.stato) }}</td>
+      <td><form method="post" class="inline">{{ csrf_input() }}<input type="hidden" name="azione" value="documento"><input type="hidden" name="doc_id" value="{{ d.id }}">
+        <button name="stato_doc" value="valido" class="btn-ok" style="margin:0;padding:3px 8px">Valido</button>
+        <button name="stato_doc" value="non_valido" class="btn-err" style="margin:0;padding:3px 8px">Non valido</button></form></td></tr>
+    {% else %}<tr><td>Nessun documento.</td></tr>{% endfor %}</table>
+  </div>
+</div>
+<div>
+  <form method="post" class="card">{{ csrf_input() }}
+    <h2 style="margin-top:0">Decisione</h2>
+    <label>Note (visibili al fornitore in caso di rifiuto)</label><textarea name="note_admin">{{ f.note_admin or '' }}</textarea>
+    <button name="azione" value="approvato" class="btn-ok">Approva</button>
+    <button name="azione" value="rifiutato" class="btn-err">Rifiuta</button>
+    <button name="azione" value="sospeso" class="btn-sec">Sospendi</button>
+  </form>
+  <div class="card"><h2 style="margin-top:0">Prodotti ({{ prodotti|length }})</h2>
+    <table>{% for p in prodotti %}<tr><td><a href="{{ url_for('admin_prodotto', pid=p.id) }}">{{ p.nome_fornitore }}</a><br><span class="piccolo">{{ p.nome_pubblico or 'nome pubblico da assegnare' }}</span></td><td>{{ stato_badge(p.stato) }}</td></tr>{% endfor %}</table>
+  </div>
+</div>
+</div>
+{% endblock %}

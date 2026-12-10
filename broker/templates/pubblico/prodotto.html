@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}
+{% block titolo %}{{ p.nome_pubblico }} · {{ NOME }}{% endblock %}
+{% block corpo %}
+<p class="piccolo"><a href="{{ url_for('catalogo') }}">Catalogo</a> › <a href="{{ url_for('catalogo', cat=p.slug) }}">{{ p.categoria }}</a></p>
+<div class="due">
+  <div class="galleria">
+    {% for f in foto %}<img src="{{ url_for('media', nome=f.file) }}" alt="">{% else %}<div class="card">Nessuna foto disponibile</div>{% endfor %}
+  </div>
+  <div>
+    <h1>{{ p.nome_pubblico }}</h1>
+    <p class="piccolo">Codice articolo {{ p.codice_pubblico }}</p>
+    <p class="prezzo" style="font-size:1.6rem">{{ p.prezzo|euro }} <span class="piccolo">/ {{ p.unita }} IVA esclusa</span></p>
+    <table>
+      <tr><th>Origine</th><td>{{ p.origine }}</td></tr>
+      <tr><th>Quantita minima</th><td>{{ p.quantita_minima }} {{ p.unita }}</td></tr>
+      <tr><th>Disponibilita</th><td>{{ p.disponibilita }} {{ p.unita }}</td></tr>
+      <tr><th>Peso unitario</th><td>{{ p.peso_kg }} kg</td></tr>
+      <tr><th>Preparazione</th><td>{{ p.giorni_preparazione }} giorni lavorativi + controllo e consegna</td></tr>
+      <tr><th>Spedizione</th><td>{{ p.paesi_spedizione }} · gestita da noi tramite il nostro magazzino</td></tr>
+      <tr><th>Campioni</th><td>{% if p.campioni == 'no' %}Non disponibili{% elif p.campioni == 'gratis' %}Gratuiti (paghi solo la spedizione){% else %}A pagamento: {{ p.prezzo_campione_cliente|euro }} + IVA{% endif %}</td></tr>
+    </table>
+    {% if p.descrizione_pubblica %}<h2>Descrizione</h2><p>{{ p.descrizione_pubblica }}</p>{% endif %}
+    {% if utente and utente.ruolo == 'cliente' %}
+      <form method="post" action="{{ url_for('carrello_aggiungi') }}" class="card">
+        {{ csrf_input() }}<input type="hidden" name="prodotto_id" value="{{ p.id }}">
+        <label>Quantita ({{ p.unita }}, minimo {{ p.quantita_minima }})</label>
+        <input type="number" name="quantita" min="{{ p.quantita_minima }}" max="{{ p.disponibilita }}" value="{{ p.quantita_minima }}" required>
+        <button>Aggiungi al carrello</button>
+      </form>
+      {% if p.campioni != 'no' %}
+      <form method="post" action="{{ url_for('carrello_aggiungi') }}">
+        {{ csrf_input() }}<input type="hidden" name="prodotto_id" value="{{ p.id }}"><input type="hidden" name="campione" value="1">
+        <button class="btn-sec">Richiedi un campione</button>
+      </form>
+      {% endif %}
+    {% elif not utente %}
+      <div class="card"><a href="{{ url_for('login', next=request.path) }}">Accedi</a> o <a href="{{ url_for('registrati', tipo='cliente') }}">registra la tua azienda</a> per ordinare.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

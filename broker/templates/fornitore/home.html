@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}
+{% block corpo %}
+<h1>{{ f.ragione_sociale }}</h1>
+<div class="card">
+  Stato verifica: {{ stato_badge(f.stato) }}
+  {% if f.stato == 'bozza' %}<p>Completa i dati aziendali e carica i documenti obbligatori, poi invia la richiesta di verifica.
+     <a href="{{ url_for('fornitore_profilo') }}">Vai ad azienda e documenti →</a></p>
+  {% elif f.stato == 'in_verifica' %}<p>Stiamo verificando i tuoi documenti. Puoi gia caricare i prodotti: saranno pubblicati dopo l'approvazione.</p>
+  {% elif f.stato == 'rifiutato' %}<p>Verifica non superata. {{ f.note_admin or '' }} Correggi e invia di nuovo.</p>
+  {% elif f.stato == 'approvato' %}<p>Account verificato: i prodotti approvati sono visibili nel catalogo, in forma anonima.</p>{% endif %}
+  {% if mancanti %}<p class="piccolo">Documenti mancanti: {% for m in mancanti %}{{ TIPI_DOC[m] }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+</div>
+<div class="kpi">
+  <a href="{{ url_for('fornitore_prodotti') }}"><div class="v">{{ conti.prodotti }}</div>prodotti caricati ({{ conti.pubblicati }} pubblicati)</a>
+  <a href="{{ url_for('fornitore_spedizioni') }}"><div class="v">{{ conti.da_preparare }}</div>ordini da preparare</a>
+  <a href="{{ url_for('fornitore_pagamenti') }}"><div class="v">{{ conti.bloccati|euro }}</div>in attesa di consegna al cliente</a>
+  <a href="{{ url_for('fornitore_pagamenti') }}"><div class="v">{{ conti.da_ricevere|euro }}</div>da ricevere (merce consegnata)</a>
+</div>
+<div class="card piccolo">Come funziona: ricevi l'ordine senza i dati del cliente, prepari la merce e stampi l'etichetta con QR code,
+il nostro corriere la ritira e la porta al nostro magazzino per il controllo. Ti paghiamo quando la merce e consegnata al cliente finale.</div>
+{% endblock %}

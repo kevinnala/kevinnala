@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}
+{% block corpo %}
+<div class="card" style="max-width:720px;margin:auto">
+<h1>{{ 'Diventa fornitore' if tipo == 'fornitore' else 'Registra la tua azienda' }}</h1>
+{% if tipo == 'fornitore' %}
+<p class="piccolo">Dopo la registrazione completerai i dati aziendali e caricherai visura camerale, documento del legale rappresentante
+e certificato della partita IVA. I tuoi prodotti saranno visibili ai clienti solo dopo la verifica, e il tuo nome non verra mai mostrato.</p>
+{% else %}<p class="piccolo">Vendiamo solo ad aziende con partita IVA attiva nell'Unione Europea. La P.IVA viene verificata nel sistema VIES.</p>{% endif %}
+<form method="post">{{ csrf_input() }}
+  <label>Ragione sociale</label><input name="ragione_sociale" value="{{ f.ragione_sociale }}" required>
+  <div class="riga">
+    <div><label>Paese della sede</label><select name="paese" required>
+      {% for k, v in PAESI|dictsort(by='value') %}<option value="{{ k }}" {{ 'selected' if (f.paese or 'IT') == k }}>{{ v }}</option>{% endfor %}
+    </select></div>
+    <div><label>Partita IVA</label><input name="piva" value="{{ f.piva }}" required></div>
+  </div>
+  {% if tipo == 'cliente' %}
+  <label>Indirizzo di consegna</label><input name="indirizzo" value="{{ f.indirizzo }}" required>
+  <div class="riga">
+    <div><label>Citta</label><input name="citta" value="{{ f.citta }}" required></div>
+    <div><label>CAP</label><input name="cap" value="{{ f.cap }}" required></div>
+  </div>
+  <div class="riga">
+    <div><label>Codice SDI o PEC (fatturazione)</label><input name="sdi_pec" value="{{ f.sdi_pec }}"></div>
+    <div><label>Telefono</label><input name="telefono" value="{{ f.telefono }}"></div>
+  </div>
+  {% endif %}
+  <div class="riga">
+    <div><label>Email di accesso</label><input type="email" name="email" value="{{ f.email }}" required></div>
+    <div><label>Password (min. 8 caratteri)</label><input type="password" name="password" minlength="8" required></div>
+  </div>
+  <button>Crea account</button>
+</form>
+</div>
+{% endblock %}

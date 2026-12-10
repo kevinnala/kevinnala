@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}
+{% block corpo %}
+<h1>Importa il listino</h1>
+<div class="due">
+<form method="post" enctype="multipart/form-data" class="card">{{ csrf_input() }}
+  <label>File del listino (Excel .xlsx, .csv o .json)</label>
+  <input type="file" name="listino" accept=".xlsx,.csv,.txt,.json" required>
+  <label>Foto in un archivio ZIP (facoltativo)</label>
+  <input type="file" name="foto_zip" accept=".zip">
+  <p class="piccolo">Nella colonna <b>foto</b> scrivi i nomi dei file contenuti nello ZIP, separati da punto e virgola.</p>
+  <button>Importa</button>
+</form>
+<div class="card">
+  <h2 style="margin-top:0">Modello</h2>
+  <a class="btn btn-sec" href="{{ url_for('fornitore_modello', formato='xlsx') }}">Scarica modello Excel</a>
+  <a class="btn btn-sec" href="{{ url_for('fornitore_modello', formato='csv') }}">Scarica modello CSV</a>
+  <p class="piccolo">Colonne obbligatorie: {{ obbligatorie|join(', ') }}. Sono accettati anche nomi di colonna comuni
+  (es. "SKU", "MOQ", "giacenza", "price"). Tutti i prodotti importati vanno in revisione prima della pubblicazione.</p>
+</div>
+</div>
+{% if esito %}
+<div class="card">
+  <b>{{ esito.importati }} prodotti importati.</b>
+  {% if esito.errori %}<h2>Righe scartate</h2><table>{% for r, m in esito.errori %}<tr><td>Riga {{ r }}</td><td>{{ m }}</td></tr>{% endfor %}</table>{% endif %}
+  {% if esito.foto_mancanti %}<p class="piccolo">Foto indicate ma non trovate nello ZIP: {{ esito.foto_mancanti|join(', ') }}</p>{% endif %}
+  <a href="{{ url_for('fornitore_prodotti') }}">Vai ai prodotti →</a>
+</div>
+{% endif %}
+{% endblock %}

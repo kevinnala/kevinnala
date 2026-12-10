@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
+{% block corpo %}
+<h1>Ordine {{ o.codice }} {{ stato_badge(o.stato) }}</h1>
+{% if o.stato == 'in_attesa_pagamento' %}
+<div class="card">
+  {% if o.metodo_pagamento == 'carta' %}
+    <form method="post" action="{{ url_for('cliente_paga', codice=o.codice) }}">{{ csrf_input() }}
+      Totale da pagare: <b>{{ o.totale|euro }}</b><br>
+      <button class="btn-acc">Paga con carta</button>
+      <p class="piccolo">Prototipo: il pagamento e simulato. In produzione qui si apre il pagamento sicuro (es. Stripe).</p>
+    </form>
+  {% else %}
+    Esegui un bonifico di <b>{{ o.totale|euro }}</b> con causale <b>{{ o.codice }}</b>. L'ordine parte appena riceviamo il pagamento.
+  {% endif %}
+</div>
+{% endif %}
+{% if o.stato in ('in_lavorazione',) %}
+<div class="card" style="border-color:var(--acc)">
+  <b>PIN di consegna: <span style="font-size:1.4rem;letter-spacing:3px">{{ o.pin_consegna }}</span></b>
+  <p class="piccolo">Comunicalo all'autista solo dopo aver controllato i colli: serve a confermare la consegna.</p>
+</div>
+{% endif %}
+<table>
+<tr><th>Prodotto</th><th class="num">Quantita</th><th class="num">Prezzo</th><th class="num">Totale</th><th>Tracking</th></tr>
+{% for r in righe %}<tr><td>{{ r.nome_pubblico }}{% if r.campione %} <span class="badge b-info">campione</span>{% endif %}<br><span class="piccolo">{{ r.codice_pubblico }}</span></td>
+<td class="num">{{ r.quantita }} {{ r.unita }}</td><td class="num">{{ r.prezzo_vendita|euro }}</td><td class="num">{{ (r.prezzo_vendita * r.quantita)|euro }}</td>
+<td>{% if r.tracking %}<a href="{{ url_for('tracking', codice=r.tracking) }}">{{ r.tracking }}</a>{% else %}—{% endif %}</td></tr>{% endfor %}
+<tr><td colspan="3" class="num">Merce</td><td class="num">{{ o.imponibile_merce|euro }}</td><td></td></tr>
+<tr><td colspan="3" class="num">Spedizione</td><td class="num">{{ o.spedizione|euro }}</td><td></td></tr>
+<tr><td colspan="3" class="num">IVA {{ o.aliquota_iva|int }}% <span class="piccolo">({{ o.regime_iva }})</span></td><td class="num">{{ o.iva|euro }}</td><td></td></tr>
+<tr><td colspan="3" class="num"><b>Totale</b></td><td class="num"><b>{{ o.totale|euro }}</b></td><td></td></tr>
+</table>
+{% if spedizioni %}<h2>Spedizioni</h2>
+{% for s in spedizioni %}<div class="card"><a href="{{ url_for('tracking', codice=s.tracking) }}">{{ s.tracking }}</a> · <b>{{ STATI[s.stato][1] }}</b></div>{% endfor %}{% endif %}
+<p class="piccolo">Consegna a: {{ o.indirizzo_consegna }}</p>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
+{% block corpo %}
+<h1>{{ s.tracking }} {{ stato_badge(s.stato) }}</h1>
+<p class="piccolo">Ordine {{ o.codice }} · {{ s.colli }} colli · {{ '%.1f'|format(s.peso_kg) }} kg</p>
+{% if s.stato == 'in_magazzino' %}
+<div class="card" style="border-color:var(--acc)"><b>Controllo conformita</b>: verifica quantita, integrita e corrispondenza con la lista,
+e che nei colli non ci siano marchi o contatti del fornitore. Poi rietichetta con l'etichetta di consegna.</div>
+{% endif %}
+<table>
+<tr><th>Articolo (nome pubblico)</th><th>Codice</th><th>Rif. fornitore</th><th class="num">Quantita</th></tr>
+{% for r in righe %}<tr><td>{{ r.nome_pubblico }}{% if r.campione %} <span class="badge b-info">campione</span>{% endif %}</td><td>{{ r.codice_pubblico }}</td>
+<td class="piccolo">{{ r.nome_fornitore }} {{ r.codice_fornitore or '' }}</td><td class="num">{{ r.quantita }} {{ r.unita }}</td></tr>{% endfor %}
+</table>
+{% if successivi %}
+<form method="post" class="card azioni-scan" style="margin-top:16px">{{ csrf_input() }}
+  <label>Luogo</label><input name="luogo" value="{{ magazzino if s.stato in ('ritirata','in_magazzino','conforme') else '' }}" placeholder="es. Hub Milano">
+  <label>Nota {{ '(obbligatoria se non conforme)' if 'non_conforme' in successivi }}</label><textarea name="nota"></textarea>
+  {% if 'consegnata' in successivi %}<label>PIN di consegna fornito dal destinatario</label><input name="pin" inputmode="numeric" maxlength="6" style="font-size:1.4rem;letter-spacing:4px">{% endif %}
+  {% for st in successivi %}
+    <button name="stato" value="{{ st }}" class="{{ 'btn-err' if st in ('non_conforme','reso_fornitore') else 'btn-ok' }}">→ {{ STATI[st][0] }}</button>
+  {% endfor %}
+</form>
+{% endif %}
+{% if s.stato in ('conforme','in_consegna') %}<a class="btn btn-sec" target="_blank" href="{{ url_for('etichetta', sid=s.id, tratta='consegna') }}">Stampa etichetta di consegna al cliente</a>{% endif %}
+<h2>Storico</h2>
+<ul class="timeline">{% for e in eventi %}<li><b>{{ STATI[e.stato][0] }}</b>{% if e.luogo %} · {{ e.luogo }}{% endif %}{% if not e.pubblico %} <span class="badge b-err">interno</span>{% endif %}
+<br><span class="piccolo">{{ e.quando }}{% if e.nota %} — {{ e.nota }}{% endif %}</span></li>{% endfor %}</ul>
+{% endblock %}

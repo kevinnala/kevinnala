@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}
+{% block corpo %}
+<h1>Pagamenti</h1>
+<p class="piccolo"><b>Bloccato</b>: merce in viaggio o in magazzino. <b>Da pagare</b>: consegnata al cliente, pagamento entro la scadenza. <b>Sospeso</b>: non conformita in verifica.</p>
+<table><tr><th>Ordine</th><th>Tracking</th><th>Stato spedizione</th><th class="num">Importo</th><th>Pagamento</th><th>Scadenza</th><th>Pagato il</th></tr>
+{% for p in pagamenti %}
+<tr><td>{{ p.ordine }}</td><td>{{ p.tracking }}</td><td>{{ stato_badge(p.stato_sped) }}</td><td class="num">{{ p.importo|euro }}</td>
+<td>{{ stato_badge(p.stato) }}</td><td>{{ p.scadenza or '—' }}</td><td>{{ p.pagato_il or '—' }} {{ p.riferimento or '' }}</td></tr>
+{% else %}<tr><td colspan="7">Nessun pagamento.</td></tr>{% endfor %}
+</table>
+{% endblock %}

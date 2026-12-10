@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}
+{% block corpo %}
+<h1>Categorie</h1>
+<p class="piccolo">Provvigione generale: {{ generale }}%. Puoi impostarne una diversa per categoria (e per singolo prodotto).</p>
+<table><tr><th>Nome</th><th>Provvigione %</th><th class="num">Prodotti</th><th></th></tr>
+{% for c in categorie %}
+<tr><td><form method="post" id="c{{ c.id }}">{{ csrf_input() }}<input type="hidden" name="id" value="{{ c.id }}"></form>
+<input form="c{{ c.id }}" name="nome" value="{{ c.nome }}"></td><td><input form="c{{ c.id }}" name="provvigione" value="{{ c.provvigione if c.provvigione is not none else '' }}" placeholder="{{ generale }} (generale)"></td>
+<td class="num">{{ c.n }}</td><td><button form="c{{ c.id }}" style="margin:0">Salva</button></td></tr>
+{% endfor %}
+<tr><td><form method="post" id="cnuova">{{ csrf_input() }}</form><input form="cnuova" name="nome" placeholder="Nuova categoria" required></td><td><input form="cnuova" name="provvigione" placeholder="{{ generale }} (generale)"></td><td></td><td><button form="cnuova" style="margin:0">Aggiungi</button></td></tr>
+</table>
+{% endblock %}

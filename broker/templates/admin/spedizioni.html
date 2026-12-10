@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}
+{% block corpo %}
+<h1>Spedizioni</h1>
+<table><tr><th>Tracking</th><th>Ordine</th><th>Fornitore</th><th>Colli</th><th>Stato</th><th>Aggiornata</th></tr>
+{% for s in spedizioni %}<tr><td><a href="{{ url_for('scan_spedizione', token=s.token_scan) }}">{{ s.tracking }}</a></td><td>{{ s.ordine }}</td><td>{{ s.ragione_sociale }}</td>
+<td>{{ s.colli }}</td><td>{{ stato_badge(s.stato) }}</td><td>{{ s.aggiornato }}</td></tr>
+{% else %}<tr><td colspan="6">Nessuna spedizione.</td></tr>{% endfor %}
+</table>
+{% endblock %}

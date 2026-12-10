@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 risultati/
 *.tar.gz
+broker/broker.db
+broker/uploads/
