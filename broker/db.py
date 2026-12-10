@@ -87,6 +87,7 @@ CREATE TABLE IF NOT EXISTS prodotti (
     campioni TEXT NOT NULL DEFAULT 'no' CHECK (campioni IN ('no','gratis','pagamento')),
     prezzo_campione REAL DEFAULT 0,
     paesi_spedizione TEXT DEFAULT 'UE',
+    specifiche TEXT,                      -- scheda tecnica in JSON (campi della categoria)
     -- dati pubblici decisi dalla piattaforma
     nome_pubblico TEXT UNIQUE,
     codice_pubblico TEXT UNIQUE,
@@ -207,8 +208,17 @@ def init_db(conn=None):
     if own:
         conn = sqlite3.connect(DB_PATH)
     conn.executescript(SCHEMA)
+    # aggiornamento dei database creati con versioni precedenti
+    colonne = {r[1] for r in conn.execute("PRAGMA table_info(prodotti)")}
+    if "specifiche" not in colonne:
+        conn.execute("ALTER TABLE prodotti ADD COLUMN specifiche TEXT")
     for k, v in IMPOSTAZIONI_PREDEFINITE.items():
         conn.execute("INSERT OR IGNORE INTO impostazioni (chiave, valore) VALUES (?, ?)", (k, v))
+    # categorie del settore, solo su un database nuovo
+    if conn.execute("SELECT COUNT(*) FROM categorie").fetchone()[0] == 0:
+        from settore import CATEGORIE
+        for slug, nome, _u, _c in CATEGORIE:
+            conn.execute("INSERT INTO categorie (nome, slug) VALUES (?, ?)", (nome, slug))
     conn.commit()
     if own:
         conn.close()

@@ -2,10 +2,10 @@
 {% block corpo %}
 <section class="hero">
   <div class="testo">
-    <span class="sopra">Ingrosso B2B · Unione Europea</span>
-    <h1>Compra all'ingrosso dai produttori europei. <em>Al resto pensiamo noi.</em></h1>
-    <p>Selezioniamo produttori con documenti verificati, controlliamo ogni collo nel nostro magazzino e consegniamo
-    alla tua azienda. Un solo fornitore, una sola fattura, tracciamento in tempo reale.</p>
+    <span class="sopra">Materiali per l'imbottito · Unione Europea</span>
+    <h1>Tutto per divani, poltrone e letti imbottiti. <em>Da un solo fornitore.</em></h1>
+    <p>Espansi, fibre, tessuti, molleggi, meccanismi e componenti da produttori europei verificati.
+    Controlliamo ogni collo nel nostro magazzino e lo consegniamo al tuo laboratorio. Una sola fattura, tracciamento in tempo reale.</p>
     <div class="gruppo-btn">
       <a class="btn" href="{{ url_for('catalogo') }}">Esplora il catalogo {{ icona('freccia') }}</a>
       {% if not utente %}<a class="btn btn-sec" href="{{ url_for('registrati', tipo='cliente') }}">Apri un conto aziendale</a>{% endif %}
@@ -19,20 +19,20 @@
     </div>
     <ul>
       <li>{{ icona('scudo') }}<span>Fornitori verificati: visura camerale, P.IVA su VIES, legale rappresentante</span></li>
-      <li>{{ icona('magazzino') }}<span>Controllo di conformita su ogni collo prima della consegna</span></li>
+      <li>{{ icona('magazzino') }}<span>Controllo di conformita su ogni collo: densita, misure, colori, certificazioni ignifughe</span></li>
       <li>{{ icona('qr') }}<span>Tracciamento con QR code dal ritiro alla consegna, conferma con PIN</span></li>
     </ul>
   </div>
 </section>
 
 <section class="fascia" id="come-funziona">
-  <div><span class="n">01</span><b>Scegli e ordina</b><span>Prezzi chiari IVA esclusa, quantita minime indicate, campioni su richiesta.</span></div>
+  <div><span class="n">01</span><b>Scegli e ordina</b><span>Schede tecniche complete, prezzi IVA esclusa, campioni di tessuti ed espansi su richiesta.</span></div>
   <div><span class="n">02</span><b>Il produttore prepara</b><span>La merce parte verso il nostro magazzino con etichetta tracciata.</span></div>
   <div><span class="n">03</span><b>Controlliamo noi</b><span>Verifichiamo quantita, integrita e conformita di ogni collo.</span></div>
   <div><span class="n">04</span><b>Consegniamo noi</b><span>Segui la spedizione e conferma la ricezione con il tuo PIN.</span></div>
 </section>
 
-<div class="sezione-tit"><h2>Categorie</h2><a href="{{ url_for('catalogo') }}">Tutto il catalogo {{ icona('freccia') }}</a></div>
+<div class="sezione-tit"><h2>Cosa trovi</h2><a href="{{ url_for('catalogo') }}">Tutto il catalogo {{ icona('freccia') }}</a></div>
 <section class="categorie">
 {% for c in categorie %}
   <a href="{{ url_for('catalogo', cat=c.slug) }}"><span class="ico">{{ ico_categoria(c.slug) }}</span><div><b>{{ c.nome }}</b><br><span>{{ c.n }} {{ 'prodotto' if c.n == 1 else 'prodotti' }}</span></div></a>

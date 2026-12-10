@@ -10,7 +10,7 @@
  'in_consegna':'In consegna','consegnata':'Consegnata','reso_fornitore':'Reso','consegnato':'Consegnato'} -%}
 <span class="badge {{ cls }}">{{ testi.get(s) or (s or '—')|replace('_',' ')|capitalize }}</span>
 {%- endmacro %}
-{% macro ico_categoria(slug) -%}{{ icona(slug if slug in ('alimentari','edilizia','imballaggi','tessile','arredo','elettronica') else 'scatola') }}{%- endmacro %}
+{% macro ico_categoria(slug) -%}{{ icona(slug if slug in ('espansi','fibre','tessuti','pelle','molleggi','telai','meccanismi','componenti','colle','tnt') else 'scatola') }}{%- endmacro %}
 {% macro card_prodotto(p) %}
 <a class="prod" href="{{ url_for('prodotto', codice=p.codice_pubblico) }}">
   <div class="foto">
@@ -21,6 +21,7 @@
     <span class="sopra">{{ p.categoria }} · {{ p.codice_pubblico }}</span>
     <span class="nome">{{ p.nome_pubblico }}</span>
     <span class="meta">{{ icona('luogo') }}{{ p.origine }}</span>
+    {% if p.scheda %}<span class="specchip">{% for e, v in p.scheda[:3] %}<span>{{ e.split(' (')[0] }} <b>{{ v }}</b></span>{% endfor %}</span>{% endif %}
     <div class="piede">
       <span class="prezzo">{{ p.prezzo|euro }}<br><small>per {{ p.unita }} · IVA esclusa</small></span>
       <span class="moq">Minimo<b>{{ p.quantita_minima }} {{ p.unita }}</b></span>

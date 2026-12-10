@@ -15,6 +15,8 @@
     <tr><th>Campioni</th><td>{{ {'no':'Non disponibili','gratis':'Gratuiti','pagamento':'A pagamento'}[p.campioni] }}{% if p.campioni == 'pagamento' %} ({{ p.prezzo_campione|euro }}){% endif %}</td></tr>
     <tr><th>Spedisce in</th><td>{{ p.paesi_spedizione }}</td></tr>
   </table>
+  {% if scheda %}<h3 style="margin-top:18px">Scheda tecnica</h3><table class="chiave">{% for e, v in scheda %}<tr><th>{{ e }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
+  {% else %}<p class="aiuto">{{ icona('avviso') }} Scheda tecnica non compilata dal fornitore.</p>{% endif %}
   {% if p.descrizione %}<p class="piccolo" style="border-top:1px solid var(--linea);padding-top:12px">{{ p.descrizione }}</p>{% endif %}
   <p class="aiuto">{{ icona('avviso') }} Controlla che foto e descrizione non contengano marchi, nomi o contatti del fornitore.</p>
 </div>

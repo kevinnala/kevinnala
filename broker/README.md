@@ -1,6 +1,7 @@
-# Piattaforma di brokeraggio B2B (prototipo)
+# Piattaforma di brokeraggio B2B per materiali da imbottito (prototipo)
 
-Marketplace gestito per aziende dell'Unione Europea: i fornitori sono verificati e restano anonimi,
+Marketplace gestito di **materiali per l'imbottito** (espansi, fibre, tessuti, pelle, molleggi, telai,
+meccanismi, componenti, colle, TNT) per aziende dell'Unione Europea: i fornitori sono verificati e restano anonimi,
 la piattaforma rivende con una provvigione (12% predefinito), controlla la merce nel proprio magazzino
 e la consegna al cliente. Il fornitore viene pagato solo quando la merce arriva al cliente finale.
 
@@ -13,8 +14,8 @@ python3 seed.py      # crea un database dimostrativo (cancella quello esistente)
 python3 app.py       # http://localhost:5000
 ```
 
-Accessi demo (password `demo12345`): `admin@demo.it`, `magazzino@demo.it`, `fornitore1@demo.it`,
-`fornitore2@demo.it`, `fornitore3@demo.it` (in verifica), `cliente@demo.it` (Italia), `cliente.fr@demo.it` (Francia).
+Accessi demo (password `demo12345`): `admin@demo.it`, `magazzino@demo.it`, `fornitore1@demo.it` (espansi),
+`fornitore2@demo.it` (tessuti), `fornitore3@demo.it` (molleggi e componenti), `fornitore4@demo.it` (in verifica), `cliente@demo.it` (Italia), `cliente.fr@demo.it` (Francia).
 
 Variabili d'ambiente: `BROKER_NOME` (nome del marchio), `BROKER_SECRET` (chiave delle sessioni, obbligatoria in produzione),
 `BROKER_DB` (percorso del database).
@@ -38,6 +39,13 @@ Variabili d'ambiente: `BROKER_NOME` (nome del marchio), `BROKER_SECRET` (chiave 
 9. Il cliente segue la spedizione da **Traccia spedizione** con il codice TRK, come con un corriere espresso
    (le note interne del controllo qualita non sono visibili).
 
+## Settore e scheda tecnica
+
+Le categorie del settore e i campi della loro scheda tecnica sono in `settore.py` (es. densita e portanza per
+gli espansi, Martindale e altezza per i tessuti, certificazione ignifuga). Su un database nuovo le categorie
+vengono create in automatico. Il fornitore compila la scheda nel modulo prodotto oppure aggiunge le colonne
+corrispondenti al listino Excel/CSV/JSON; il cliente la vede nella scheda pubblica.
+
 ## Provvigione
 
 Impostazioni → "percentuale sul prezzo di vendita" (prezzo = costo ÷ 0,88: guadagni esattamente il 12% dell'incassato)
@@ -50,6 +58,7 @@ Gli ordini conservano i prezzi del momento in cui sono stati fatti.
 - `db.py` – schema SQLite e impostazioni
 - `logica.py` – prezzi, IVA, P.IVA/VIES, nomi anonimi, foto, stati di spedizione
 - `importa.py` – importazione listini CSV/XLSX/JSON e modelli scaricabili
+- `settore.py` – categorie del settore imbottito e campi della scheda tecnica
 - `seed.py` – dati dimostrativi
 - `templates/`, `static/` – interfaccia
 

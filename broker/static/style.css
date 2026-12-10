@@ -296,3 +296,6 @@ table.chiave th{text-transform:none;letter-spacing:0;font-size:.86rem;font-weigh
   .progresso{grid-template-columns:repeat(5,1fr);font-size:.7rem}
 }
 @media print{.top,.lato,.barra,.noprint,.flash,footer{display:none!important}.app{display:block}.area .corpo,.contenitore{padding:0}body,.area{background:#fff}}
+.specchip{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.specchip span{font-size:.75rem;color:var(--muto);background:var(--carta);border:1px solid var(--linea);border-radius:6px;padding:2px 8px}
+.specchip b{color:var(--ink);font-weight:700}

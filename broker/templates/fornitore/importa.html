@@ -28,6 +28,8 @@
   <table style="margin-top:16px"><thead><tr><th>Colonna</th><th>Nomi accettati</th></tr></thead><tbody>
   {% for k, alias in colonne.items() %}<tr><td><b>{{ k }}</b>{% if k in obbligatorie %} <span class="badge b-warn">obbligatoria</span>{% endif %}</td><td class="piccolo">{{ alias[:4]|join(', ') }}</td></tr>{% endfor %}
   </tbody></table>
+  <p class="aiuto"><b>Scheda tecnica:</b> aggiungi colonne con i dati della categoria, ad esempio <i>densita, portanza, dimensioni</i>
+  per gli espansi, <i>composizione, altezza, grammatura, martindale</i> per i tessuti, <i>ignifugo</i> per tutti. Vengono riconosciute in automatico.</p>
   <p class="aiuto">Tutti i prodotti importati passano in revisione prima della pubblicazione.</p>
 </div>
 </div>

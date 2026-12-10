@@ -46,6 +46,8 @@
       <div>{{ icona('magazzino') }}Merce controllata nel nostro magazzino prima della consegna</div>
       <div>{{ icona('qr') }}Tracciamento completo e conferma di consegna con PIN</div>
     </div>
+    {% if p.scheda %}<h2>Scheda tecnica</h2>
+    <div class="tabella"><table class="chiave">{% for etichetta, valore in p.scheda %}<tr><th style="padding-left:16px">{{ etichetta }}</th><td><b>{{ valore }}</b></td></tr>{% endfor %}</table></div>{% endif %}
     {% if p.descrizione_pubblica %}<h2>Descrizione</h2><p style="color:var(--ink2)">{{ p.descrizione_pubblica }}</p>{% endif %}
   </div>
 </div>

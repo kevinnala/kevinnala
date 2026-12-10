@@ -13,7 +13,9 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
 import importa
+import json
 import logica as L
+import settore
 from db import BASE_DIR, close_db, get_db, impostazione, init_db
 
 app = Flask(__name__)
@@ -26,7 +28,8 @@ os.makedirs(CARTELLA_DOC, exist_ok=True)
 app.teardown_appcontext(close_db)
 
 app.jinja_env.filters["euro"] = L.euro
-app.jinja_env.globals.update(NOME=os.environ.get("BROKER_NOME", "Broker"), PAESI=L.PAESI_UE, STATI=L.STATI_SPEDIZIONE, TIPI_DOC=L.TIPI_DOCUMENTO)
+app.jinja_env.globals.update(NOME=os.environ.get("BROKER_NOME", "Broker"), PAESI=L.PAESI_UE,
+                             campi_categoria=settore.campi_categoria, unita_categoria=settore.unita_categoria, STATI=L.STATI_SPEDIZIONE, TIPI_DOC=L.TIPI_DOCUMENTO)
 
 
 # ======================================================================= Sicurezza di base
@@ -159,6 +162,21 @@ SQL_PUBBLICATI = """
 """
 
 
+def scheda_tecnica(slug, testo_json):
+    """Lista [(etichetta, valore)] dei campi compilati, nell'ordine della categoria."""
+    try:
+        valori = json.loads(testo_json or "{}")
+    except ValueError:
+        valori = {}
+    return [(etichetta, valori[k]) for k, etichetta, _s in settore.campi_categoria(slug) if valori.get(k)]
+
+
+def leggi_specifiche(form, slug):
+    """Dal modulo del fornitore: solo i campi della categoria scelta."""
+    valori = {k: form.get(f"spec_{k}", "").strip() for k, _e, _s in settore.campi_categoria(slug)}
+    return json.dumps({k: v for k, v in valori.items() if v}, ensure_ascii=False)
+
+
 def _con_prezzo(righe):
     db = get_db()
     out = []
@@ -170,6 +188,7 @@ def _con_prezzo(righe):
         d["prezzo_campione_cliente"] = (L.prezzo_vendita(r["prezzo_campione"], d["perc"], db)
                                        if r["campioni"] == "pagamento" else 0)
         d["origine"] = L.PAESI_UE.get(r["paese"], r["paese"]) + (f" – {r['regione']}" if r["regione"] else "")
+        d["scheda"] = scheda_tecnica(r["slug"], r["specifiche"])
         out.append(d)
     return out
 
@@ -593,6 +612,8 @@ def fornitore_prodotto(pid=None):
         except (ValueError, KeyError):
             flash("Controlla i campi numerici.", "errore")
             return redirect(request.path)
+        cat = db.execute("SELECT slug FROM categorie WHERE id = ?", (valori[3],)).fetchone() if valori[3] else None
+        spec = leggi_specifiche(request.form, cat["slug"] if cat else None)
         if p:
             # una modifica del fornitore rimanda il prodotto in revisione
             db.execute("""UPDATE prodotti SET nome_fornitore=?, codice_fornitore=?, descrizione=?, categoria_id=?,
@@ -602,11 +623,12 @@ def fornitore_prodotto(pid=None):
                                        THEN 'in_revisione' ELSE stato END
                           WHERE id=?""", valori + (valori[4], valori[2], p["id"]))
             nuovo_id = p["id"]
+            db.execute("UPDATE prodotti SET specifiche = ? WHERE id = ?", (spec, nuovo_id))
         else:
             cur = db.execute("""INSERT INTO prodotti (nome_fornitore, codice_fornitore, descrizione, categoria_id,
                                 prezzo_fornitore, unita, quantita_minima, disponibilita, peso_kg, giorni_preparazione,
-                                campioni, prezzo_campione, paesi_spedizione, fornitore_id)
-                                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", valori + (f["id"],))
+                                campioni, prezzo_campione, paesi_spedizione, fornitore_id, specifiche)
+                                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", valori + (f["id"], spec))
             nuovo_id = cur.lastrowid
         _salva_foto_caricate(nuovo_id, request.files.getlist("foto"))
         db.commit()
@@ -614,7 +636,8 @@ def fornitore_prodotto(pid=None):
         return redirect(url_for("fornitore_prodotti"))
     foto = db.execute("SELECT * FROM immagini_prodotto WHERE prodotto_id = ? ORDER BY ordine", (pid,)).fetchall() if pid else []
     categorie = db.execute("SELECT * FROM categorie ORDER BY nome").fetchall()
-    return render_template("fornitore/prodotto.html", p=p, foto=foto, categorie=categorie)
+    spec = json.loads(p["specifiche"] or "{}") if p else {}
+    return render_template("fornitore/prodotto.html", p=p, foto=foto, categorie=categorie, spec=spec)
 
 
 @app.route("/fornitore/importa", methods=["GET", "POST"])
@@ -635,15 +658,19 @@ def fornitore_importa():
             return redirect(url_for("fornitore_importa"))
         zip_foto = request.files.get("foto_zip")
         foto = importa.leggi_zip_foto(zip_foto.read()) if zip_foto and zip_foto.filename else {}
-        categorie = {c["nome"].lower(): c["id"] for c in db.execute("SELECT id, nome FROM categorie")}
+        righe_cat = db.execute("SELECT id, nome, slug FROM categorie").fetchall()
+        categorie = {c["nome"].lower(): c for c in righe_cat}
+        categorie.update({c["slug"]: c for c in righe_cat})
         foto_mancanti = []
         for p in prodotti:
+            cat = categorie.get(p["categoria"].lower())
+            spec = importa.specifiche_da_extra(p["extra"], settore.campi_categoria(cat["slug"] if cat else None))
             cur = db.execute("""INSERT INTO prodotti (fornitore_id, nome_fornitore, codice_fornitore, descrizione,
                                 categoria_id, prezzo_fornitore, unita, quantita_minima, disponibilita, peso_kg,
-                                campioni, prezzo_campione, paesi_spedizione) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                             (f["id"], p["nome"], p["codice"], p["descrizione"], categorie.get(p["categoria"].lower()),
+                                campioni, prezzo_campione, paesi_spedizione, specifiche) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                             (f["id"], p["nome"], p["codice"], p["descrizione"], cat["id"] if cat else None,
                               p["prezzo"], p["unita"], p["quantita_minima"], p["disponibilita"], p["peso_kg"],
-                              p["campioni"], p["prezzo_campione"], p["paesi_spedizione"]))
+                              p["campioni"], p["prezzo_campione"], p["paesi_spedizione"], json.dumps(spec, ensure_ascii=False)))
             for i, nome_foto in enumerate(p["foto"]):
                 dati = foto.get(nome_foto.lower())
                 if dati:
@@ -863,7 +890,7 @@ def admin_prodotti():
 @richiede("admin")
 def admin_prodotto(pid):
     db = get_db()
-    p = db.execute("""SELECT p.*, f.ragione_sociale, f.stato AS stato_fornitore, c.nome AS categoria,
+    p = db.execute("""SELECT p.*, f.ragione_sociale, f.stato AS stato_fornitore, c.nome AS categoria, c.slug,
                       c.provvigione AS prov_cat FROM prodotti p JOIN fornitori f ON f.id = p.fornitore_id
                       LEFT JOIN categorie c ON c.id = p.categoria_id WHERE p.id = ?""", (pid,)).fetchone()
     if not p:
@@ -905,7 +932,8 @@ def admin_prodotto(pid):
     categorie = db.execute("SELECT * FROM categorie ORDER BY nome").fetchall()
     perc = L.provvigione_prodotto(p, {"provvigione": p["prov_cat"]}, db)
     prezzo = L.prezzo_vendita(p["prezzo_fornitore"], perc, db)
-    return render_template("admin/prodotto.html", p=p, foto=foto, categorie=categorie, perc=perc, prezzo=prezzo)
+    return render_template("admin/prodotto.html", p=p, foto=foto, categorie=categorie, perc=perc, prezzo=prezzo,
+                           scheda=scheda_tecnica(p["slug"], p["specifiche"]))
 
 
 @app.route("/admin/categorie", methods=["GET", "POST"])

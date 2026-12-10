@@ -25,11 +25,42 @@ COLONNE = {
 OBBLIGATORIE = ["nome", "prezzo", "quantita_minima", "disponibilita", "peso_kg"]
 
 ESEMPIO = [
-    {"nome": "Olio extravergine 5L", "codice": "OEV-5", "descrizione": "Olio EVO italiano, latta da 5 litri",
-     "categoria": "Alimentari", "prezzo": "32.50", "unita": "latta", "quantita_minima": "20",
-     "disponibilita": "800", "peso_kg": "4.8", "campioni": "pagamento", "prezzo_campione": "35",
-     "paesi_spedizione": "UE", "foto": "olio1.jpg;olio2.jpg"},
+    {"nome": "Lastra poliuretano D30 200x160x10", "codice": "PU30-10", "descrizione": "Poliuretano espanso per sedute",
+     "categoria": "Espansi e poliuretani", "prezzo": "18.50", "unita": "lastra", "quantita_minima": "20",
+     "disponibilita": "600", "peso_kg": "9.6", "campioni": "gratis", "prezzo_campione": "",
+     "paesi_spedizione": "UE", "foto": "pu30_1.jpg;pu30_2.jpg",
+     "tipo": "poliuretano", "densita": "30", "portanza": "3,5", "dimensioni": "200 x 160 x 10",
+     "ignifugo": "Classe 1 IM"},
+    {"nome": "Velluto Lisbona 140", "codice": "VL140", "descrizione": "Velluto per imbottito, 24 colori",
+     "categoria": "Tessuti di rivestimento", "prezzo": "7.90", "unita": "m", "quantita_minima": "50",
+     "disponibilita": "4000", "peso_kg": "0.5", "campioni": "gratis", "prezzo_campione": "",
+     "paesi_spedizione": "UE", "foto": "velluto.jpg",
+     "composizione": "100% poliestere", "altezza": "140", "grammatura": "380", "martindale": "60000",
+     "colori": "24", "ignifugo": "BS 5852 Crib 5"},
 ]
+# colonne di base del modello; le altre sono i campi della scheda tecnica della categoria
+COLONNE_BASE = ["nome", "codice", "descrizione", "categoria", "prezzo", "unita", "quantita_minima",
+                "disponibilita", "peso_kg", "campioni", "prezzo_campione", "paesi_spedizione", "foto"]
+
+
+def _normalizza(testo):
+    """'Densità (kg/m³)' -> 'densita'"""
+    t = testo.lower().split("(")[0].strip()
+    for a, b in (("à", "a"), ("è", "e"), ("é", "e"), ("ì", "i"), ("ò", "o"), ("ù", "u")):
+        t = t.replace(a, b)
+    return t.replace(" ", "_")
+
+
+def specifiche_da_extra(extra, campi):
+    """Abbina le colonne non standard del listino ai campi della scheda tecnica della categoria
+    (per chiave, es. 'densita', o per etichetta, es. 'Densita (kg/m³)')."""
+    spec = {}
+    for chiave, etichetta, _s in campi:
+        for nome in (chiave, _normalizza(etichetta)):
+            if extra.get(nome):
+                spec[chiave] = extra[nome]
+                break
+    return spec
 
 
 def _chiave(intestazione):
@@ -85,11 +116,13 @@ def leggi_listino(nome_file, dati):
     grezze = _righe_da_file(nome_file, dati)
     validi, errori = [], []
     for i, grezza in enumerate(grezze, start=2):
-        r = {}
+        r, extra = {}, {}
         for k, v in grezza.items():
             std = _chiave(str(k))
             if std:
                 r[std] = v
+            elif k is not None and v not in (None, ""):
+                extra[_normalizza(str(k))] = str(v).strip()
         mancanti = [c for c in OBBLIGATORIE if r.get(c) in (None, "")]
         if mancanti:
             errori.append((i, "campi mancanti: " + ", ".join(mancanti)))
@@ -115,6 +148,7 @@ def leggi_listino(nome_file, dati):
                 "prezzo_campione": _numero(r["prezzo_campione"]) if r.get("prezzo_campione") not in (None, "") else 0,
                 "paesi_spedizione": str(r.get("paesi_spedizione") or "UE").strip(),
                 "foto": [f.strip() for f in str(r.get("foto") or "").replace(",", ";").split(";") if f.strip()],
+                "extra": extra,
             }
             if p["prezzo"] <= 0:
                 raise ValueError("il prezzo deve essere maggiore di zero")
@@ -142,10 +176,11 @@ def modello_xlsx():
     wb = Workbook()
     ws = wb.active
     ws.title = "Listino"
-    intest = list(ESEMPIO[0].keys())
+    intest = COLONNE_BASE + [k for r in ESEMPIO for k in r if k not in COLONNE_BASE]
+    intest = list(dict.fromkeys(intest))
     ws.append(intest)
     for r in ESEMPIO:
-        ws.append([r[k] for k in intest])
+        ws.append([r.get(k, "") for k in intest])
     note = wb.create_sheet("Istruzioni")
     for riga in [
         ["Colonna", "Obbligatoria", "Note"],
@@ -157,6 +192,8 @@ def modello_xlsx():
         ["campioni", "no", "no / gratis / pagamento"],
         ["prezzo_campione", "no", "Se i campioni sono a pagamento"],
         ["foto", "no", "Nomi dei file separati da ; (caricare le foto in un file ZIP)"],
+        ["categoria", "consigliata", "Nome della categoria (es. Espansi e poliuretani, Tessuti di rivestimento)"],
+        ["altre colonne", "no", "Scheda tecnica: densita, portanza, martindale, grammatura, altezza, ignifugo, ..."],
     ]:
         note.append(riga)
     buf = io.BytesIO()
@@ -166,7 +203,8 @@ def modello_xlsx():
 
 def modello_csv():
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=list(ESEMPIO[0].keys()), delimiter=";")
+    campi = list(dict.fromkeys(COLONNE_BASE + [k for r in ESEMPIO for k in r]))
+    w = csv.DictWriter(buf, fieldnames=campi, delimiter=";", restval="")
     w.writeheader()
     w.writerows(ESEMPIO)
     return buf.getvalue().encode("utf-8-sig")

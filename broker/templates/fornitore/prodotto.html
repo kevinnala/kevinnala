@@ -11,9 +11,23 @@
       <div><label>Nome del prodotto</label><input name="nome_fornitore" value="{{ p.nome_fornitore if p }}" required></div>
       <div><label>Vostro codice articolo</label><input name="codice_fornitore" value="{{ p.codice_fornitore or '' if p }}"></div>
     </div>
-    <label>Categoria</label><select name="categoria_id"><option value="">—</option>
-      {% for c in categorie %}<option value="{{ c.id }}" {{ 'selected' if p and p.categoria_id == c.id }}>{{ c.nome }}</option>{% endfor %}</select>
-    <label>Descrizione tecnica</label><textarea name="descrizione">{{ p.descrizione or '' if p }}</textarea>
+    <label>Categoria</label><select name="categoria_id" id="categoria" required><option value="">Scegli la categoria</option>
+      {% for c in categorie %}<option value="{{ c.id }}" data-slug="{{ c.slug }}" data-unita="{{ unita_categoria(c.slug) }}" {{ 'selected' if p and p.categoria_id == c.id }}>{{ c.nome }}</option>{% endfor %}</select>
+    <label>Descrizione</label><textarea name="descrizione">{{ p.descrizione or '' if p }}</textarea>
+  </div>
+  <div class="card">
+    <h3>Scheda tecnica</h3>
+    <p class="aiuto" id="spec-vuota" style="margin-top:0">Scegli la categoria per compilare i dati tecnici.</p>
+    {% for c in categorie %}
+    <div class="gruppo-spec" data-slug="{{ c.slug }}" hidden>
+      <div class="riga">
+      {% for k, etichetta, suggerimento in campi_categoria(c.slug) %}
+        <div><label>{{ etichetta }}</label><input name="spec_{{ k }}" value="{{ spec.get(k, '') if p and p.categoria_id == c.id }}" placeholder="{{ suggerimento }}" disabled></div>
+      {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    <p class="aiuto">I dati tecnici sono mostrati ai clienti nella scheda del prodotto e aiutano a vendere.</p>
   </div>
   <div class="card">
     <h3>Prezzo e quantita</h3>
@@ -52,4 +66,21 @@
 </div>
 </div>
 </form>
+<script>
+(function () {
+  var sel = document.getElementById('categoria'), unita = document.querySelector('input[name=unita]');
+  function aggiorna(cambioUtente) {
+    var opt = sel.options[sel.selectedIndex], slug = opt ? opt.dataset.slug : '';
+    document.querySelectorAll('.gruppo-spec').forEach(function (g) {
+      var attivo = g.dataset.slug === slug;
+      g.hidden = !attivo;
+      g.querySelectorAll('input').forEach(function (i) { i.disabled = !attivo; });
+    });
+    document.getElementById('spec-vuota').hidden = !!slug;
+    if (cambioUtente && opt && opt.dataset.unita && (!unita.value || unita.value === 'pz')) unita.value = opt.dataset.unita;
+  }
+  sel.addEventListener('change', function () { aggiorna(true); });
+  aggiorna(false);
+})();
+</script>
 {% endblock %}

@@ -6,7 +6,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block titolo %}{{ NOME }} · Forniture B2B in Europa{% endblock %}</title>
+<title>{% block titolo %}{{ NOME }} · Materiali per l'imbottito{% endblock %}</title>
 <link rel="preload" href="{{ url_for('static', filename='fonts/fraunces-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ url_for('static', filename='fonts/manrope-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -90,7 +90,7 @@
   {{ self.corpo() }}
 </main>
 <footer class="pie"><div class="in">
-  <span><b style="color:var(--ink)">{{ NOME }}</b> · forniture all'ingrosso tra aziende dell'Unione Europea</span>
+  <span><b style="color:var(--ink)">{{ NOME }}</b> · materiali per l'imbottito all'ingrosso, per aziende dell'Unione Europea</span>
   <span><a href="{{ url_for('catalogo') }}">Catalogo</a> · <a href="{{ url_for('tracking') }}">Traccia spedizione</a> · <a href="{{ url_for('registrati', tipo='fornitore') }}">Diventa fornitore</a></span>
 </div></footer>
 {% endif %}
