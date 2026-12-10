@@ -1,19 +1,19 @@
-{% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}
+{% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}{% from "_icone.html" import icona with context %}
 {% block corpo %}
-<h1>I miei prodotti</h1>
-<a class="btn" href="{{ url_for('fornitore_prodotto') }}">+ Nuovo prodotto</a>
-<a class="btn btn-sec" href="{{ url_for('fornitore_importa') }}">Importa listino (Excel, CSV, JSON)</a>
-<table style="margin-top:16px">
-<tr><th></th><th>Prodotto</th><th>Categoria</th><th class="num">Tuo prezzo</th><th class="num">Min.</th><th class="num">Disp.</th><th>Campioni</th><th>Stato</th></tr>
-{% for p in prodotti %}
+<div class="testata"><div><span class="sopra">Catalogo</span><h1>I miei prodotti</h1></div>
+<div class="gruppo-btn" style="margin:0"><a class="btn btn-sec" href="{{ url_for('fornitore_importa') }}">{{ icona('carica') }}Importa listino</a>
+<a class="btn" href="{{ url_for('fornitore_prodotto') }}">{{ icona('piu') }}Nuovo prodotto</a></div></div>
+<div class="tabella"><table>
+<thead><tr><th></th><th>Prodotto</th><th>Categoria</th><th class="num">Vostro prezzo</th><th class="num">Minimo</th><th class="num">Disponibili</th><th>Campioni</th><th>Stato</th></tr></thead>
+<tbody>{% for p in prodotti %}
 <tr>
-  <td>{% if p.foto %}<img src="{{ url_for('media', nome=p.foto) }}" style="width:56px;height:42px;object-fit:cover;border-radius:4px">{% endif %}</td>
-  <td><a href="{{ url_for('fornitore_prodotto', pid=p.id) }}">{{ p.nome_fornitore }}</a><br><span class="piccolo">{{ p.codice_fornitore or '' }}</span></td>
+  <td style="width:68px">{% if p.foto %}<img class="miniatura" src="{{ url_for('media', nome=p.foto) }}" alt="">{% else %}<div class="miniatura"></div>{% endif %}</td>
+  <td><a href="{{ url_for('fornitore_prodotto', pid=p.id) }}"><b>{{ p.nome_fornitore }}</b></a><br><span class="piccolo mono">{{ p.codice_fornitore or '' }}</span></td>
   <td>{{ p.categoria or '—' }}</td>
-  <td class="num">{{ p.prezzo_fornitore|euro }} / {{ p.unita }}</td>
+  <td class="num">{{ p.prezzo_fornitore|euro }} <span class="piccolo">/ {{ p.unita }}</span></td>
   <td class="num">{{ p.quantita_minima }}</td><td class="num">{{ p.disponibilita }}</td>
-  <td>{{ p.campioni }}</td><td>{{ stato_badge(p.stato) }}</td>
+  <td>{{ {'no':'—','gratis':'Gratuiti','pagamento':'A pagamento'}[p.campioni] }}</td><td>{{ stato_badge(p.stato) }}</td>
 </tr>
-{% else %}<tr><td colspan="8">Nessun prodotto: aggiungine uno o importa il listino.</td></tr>{% endfor %}
-</table>
+{% else %}<tr><td colspan="8" style="text-align:center;padding:40px">Nessun prodotto: aggiungine uno o importa il listino.</td></tr>{% endfor %}</tbody>
+</table></div>
 {% endblock %}

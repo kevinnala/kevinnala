@@ -181,7 +181,10 @@ def home():
                               WHERE p.categoria_id = c.id AND p.stato='pubblicato' AND f.stato='approvato') AS n
                               FROM categorie c ORDER BY nome""").fetchall()
     ultimi = _con_prezzo(db.execute(SQL_PUBBLICATI + " ORDER BY p.id DESC LIMIT 8").fetchall())
-    return render_template("pubblico/home.html", categorie=categorie, prodotti=ultimi)
+    stats = db.execute("""SELECT COUNT(DISTINCT f.id) AS fornitori, COUNT(DISTINCT f.paese) AS paesi, COUNT(p.id) AS prodotti
+                          FROM fornitori f LEFT JOIN prodotti p ON p.fornitore_id = f.id AND p.stato = 'pubblicato'
+                          WHERE f.stato = 'approvato'""").fetchone()
+    return render_template("pubblico/home.html", categorie=categorie, prodotti=ultimi, stats=stats)
 
 
 @app.route("/catalogo")

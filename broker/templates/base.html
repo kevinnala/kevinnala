@@ -1,56 +1,98 @@
+{% from "_icone.html" import icona with context %}
+{%- set gestionale = utente and utente.ruolo in ('admin', 'fornitore', 'magazzino') -%}
+{%- set ep = request.endpoint or '' -%}
 <!doctype html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block titolo %}{{ NOME }}{% endblock %}</title>
+<title>{% block titolo %}{{ NOME }} · Forniture B2B in Europa{% endblock %}</title>
+<link rel="preload" href="{{ url_for('static', filename='fonts/fraunces-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/manrope-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+{% macro voce(endpoint, testo, ico, attivi=()) -%}
+<a href="{{ url_for(endpoint) }}" class="{{ 'att' if ep == endpoint or ep in attivi }}">{{ icona(ico) }}{{ testo }}</a>
+{%- endmacro %}
+{% macro messaggi() %}
+{% with m = get_flashed_messages(with_categories=true) %}{% for cat, t in m %}
+<div class="flash {{ cat }}">{{ icona('spunta' if cat == 'ok' else 'avviso') }}{{ t }}</div>{% endfor %}{% endwith %}
+{% endmacro %}
+
+{% if gestionale %}
+<div class="app">
+  <aside class="lato">
+    <a class="marchio" href="{{ url_for('home') }}"><span class="seg">{{ NOME[0] }}</span>{{ NOME }}<small>B2B</small></a>
+    {% if utente.ruolo == 'admin' %}
+      <div class="gruppo">Generale</div>
+      {{ voce('admin_home', 'Pannello', 'casa') }}
+      <div class="gruppo">Offerta</div>
+      {{ voce('admin_fornitori', 'Fornitori', 'azienda', ('admin_fornitore',)) }}
+      {{ voce('admin_prodotti', 'Prodotti', 'scatola', ('admin_prodotto',)) }}
+      {{ voce('admin_categorie', 'Categorie', 'griglia') }}
+      <div class="gruppo">Vendite</div>
+      {{ voce('admin_ordini', 'Ordini', 'lista', ('admin_ordine',)) }}
+      {{ voce('admin_spedizioni', 'Spedizioni', 'camion') }}
+      {{ voce('scan_home', 'Scanner QR', 'qr', ('scan_spedizione',)) }}
+      {{ voce('admin_pagamenti', 'Pagamenti fornitori', 'portafoglio') }}
+      <div class="gruppo">Sistema</div>
+      {{ voce('admin_impostazioni', 'Impostazioni', 'impostazioni') }}
+      {{ voce('admin_utenti', 'Staff', 'utenti') }}
+    {% elif utente.ruolo == 'fornitore' %}
+      <div class="gruppo">Area fornitore</div>
+      {{ voce('fornitore_home', 'Riepilogo', 'casa') }}
+      {{ voce('fornitore_profilo', 'Azienda e documenti', 'scudo') }}
+      <div class="gruppo">Catalogo</div>
+      {{ voce('fornitore_prodotti', 'I miei prodotti', 'scatola', ('fornitore_prodotto',)) }}
+      {{ voce('fornitore_importa', 'Importa listino', 'carica') }}
+      <div class="gruppo">Ordini</div>
+      {{ voce('fornitore_spedizioni', 'Ordini da spedire', 'camion', ('fornitore_spedizione',)) }}
+      {{ voce('fornitore_pagamenti', 'Pagamenti', 'portafoglio') }}
+    {% else %}
+      <div class="gruppo">Magazzino</div>
+      {{ voce('scan_home', 'Scanner QR', 'qr', ('scan_spedizione',)) }}
+    {% endif %}
+    <div class="conto">
+      <b>{{ utente.email }}</b><span>{{ utente.ruolo }}</span>
+      <a href="{{ url_for('logout') }}">{{ icona('esci') }}Esci</a>
+    </div>
+  </aside>
+  <div class="area">
+    <div class="corpo">
+      {{ messaggi() }}
+      {% block corpo %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% else %}
 <header class="top"><div class="in">
-  <a class="logo" href="{{ url_for('home') }}">{{ NOME }}<span> B2B</span></a>
-  <nav class="menu">
-  {% if utente and utente.ruolo == 'admin' %}
-    <a href="{{ url_for('admin_home') }}">Pannello</a>
-    <a href="{{ url_for('admin_fornitori') }}">Fornitori</a>
-    <a href="{{ url_for('admin_prodotti') }}">Prodotti</a>
-    <a href="{{ url_for('admin_categorie') }}">Categorie</a>
-    <a href="{{ url_for('admin_ordini') }}">Ordini</a>
-    <a href="{{ url_for('admin_spedizioni') }}">Spedizioni</a>
-    <a href="{{ url_for('admin_pagamenti') }}">Pagamenti fornitori</a>
-    <a href="{{ url_for('scan_home') }}">Scanner</a>
-    <a href="{{ url_for('admin_impostazioni') }}">Impostazioni</a>
-  {% elif utente and utente.ruolo == 'fornitore' %}
-    <a href="{{ url_for('fornitore_home') }}">Riepilogo</a>
-    <a href="{{ url_for('fornitore_profilo') }}">Azienda e documenti</a>
-    <a href="{{ url_for('fornitore_prodotti') }}">Prodotti</a>
-    <a href="{{ url_for('fornitore_importa') }}">Importa listino</a>
-    <a href="{{ url_for('fornitore_spedizioni') }}">Ordini da spedire</a>
-    <a href="{{ url_for('fornitore_pagamenti') }}">Pagamenti</a>
-  {% elif utente and utente.ruolo == 'magazzino' %}
-    <a href="{{ url_for('scan_home') }}">Scanner spedizioni</a>
-  {% else %}
-    <a href="{{ url_for('catalogo') }}">Catalogo</a>
-    <a href="{{ url_for('tracking') }}">Traccia spedizione</a>
-    {% if utente and utente.ruolo == 'cliente' %}<a href="{{ url_for('cliente_ordini') }}">I miei ordini</a>{% endif %}
-  {% endif %}
+  <a class="marchio" href="{{ url_for('home') }}"><span class="seg">{{ NOME[0] }}</span>{{ NOME }}<small>B2B</small></a>
+  <nav>
+    <a href="{{ url_for('catalogo') }}" class="{{ 'att' if ep in ('catalogo', 'prodotto') }}">Catalogo</a>
+    <a href="{{ url_for('home') }}#come-funziona">Come funziona</a>
+    <a href="{{ url_for('tracking') }}" class="{{ 'att' if ep == 'tracking' }}">Traccia spedizione</a>
+    <a href="{{ url_for('registrati', tipo='fornitore') }}" class="{{ 'att' if request.view_args and request.view_args.get('tipo') == 'fornitore' }}">Per i fornitori</a>
   </nav>
-  <div class="destra">
+  <div class="azioni">
   {% if utente %}
-    {% if utente.ruolo == 'cliente' %}<a href="{{ url_for('carrello') }}">Carrello ({{ n_carrello }})</a>{% endif %}
-    <span>{{ utente.email }}</span><a href="{{ url_for('logout') }}">Esci</a>
+    <a class="btn btn-sec btn-picc" href="{{ url_for('cliente_ordini') }}">{{ icona('lista') }}Ordini</a>
+    <a class="btn btn-picc" href="{{ url_for('carrello') }}">{{ icona('carrello') }}Carrello{% if n_carrello %} · {{ n_carrello }}{% endif %}</a>
+    <a href="{{ url_for('logout') }}" title="Esci" style="color:var(--muto)">{{ icona('esci') }}</a>
   {% else %}
-    <a href="{{ url_for('login') }}">Accedi</a>
-    <a href="{{ url_for('registrati', tipo='cliente') }}">Registra la tua azienda</a>
-    <a href="{{ url_for('registrati', tipo='fornitore') }}">Diventa fornitore</a>
+    <a class="btn btn-sec btn-picc" href="{{ url_for('login') }}">Accedi</a>
+    <a class="btn btn-picc" href="{{ url_for('registrati', tipo='cliente') }}">Apri un conto aziendale</a>
   {% endif %}
   </div>
 </div></header>
-<main>
-{% with messaggi = get_flashed_messages(with_categories=true) %}
-  {% for cat, m in messaggi %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
-{% endwith %}
-{% block corpo %}{% endblock %}
+<main class="contenitore">
+  {{ messaggi() }}
+  {{ self.corpo() }}
 </main>
+<footer class="pie"><div class="in">
+  <span><b style="color:var(--ink)">{{ NOME }}</b> · forniture all'ingrosso tra aziende dell'Unione Europea</span>
+  <span><a href="{{ url_for('catalogo') }}">Catalogo</a> · <a href="{{ url_for('tracking') }}">Traccia spedizione</a> · <a href="{{ url_for('registrati', tipo='fornitore') }}">Diventa fornitore</a></span>
+</div></footer>
+{% endif %}
 </body>
 </html>

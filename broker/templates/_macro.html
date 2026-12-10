@@ -1,19 +1,30 @@
+{% from "_icone.html" import icona with context %}
 {% macro csrf_input() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
 {% macro stato_badge(s) -%}
 {%- set cls = {'approvato':'b-ok','pubblicato':'b-ok','consegnata':'b-ok','consegnato':'b-ok','pagato':'b-ok','conforme':'b-ok','valida':'b-ok','valido':'b-ok',
  'rifiutato':'b-err','non_conforme':'b-err','sospeso':'b-err','non valida':'b-err','non_valido':'b-err','annullato':'b-err','reso_fornitore':'b-err',
- 'in_verifica':'b-warn','in_revisione':'b-warn','da_preparare':'b-warn','in_attesa_pagamento':'b-warn','da_pagare':'b-warn','bloccato':'b-info','da_controllare':'b-warn','non verificata':'b-warn'}.get(s, 'b-info') -%}
-<span class="badge {{ cls }}">{{ STATI[s][0] if s in STATI else (s or '—')|replace('_',' ') }}</span>
+ 'in_verifica':'b-warn','in_revisione':'b-warn','da_preparare':'b-warn','in_attesa_pagamento':'b-warn','da_pagare':'b-warn','da_controllare':'b-warn','non verificata':'b-warn','bozza':'b-warn'}.get(s, 'b-info') -%}
+{%- set testi = {'in_attesa_pagamento':'Attesa pagamento','in_lavorazione':'In lavorazione','in_verifica':'In verifica','in_revisione':'In revisione',
+ 'da_pagare':'Da pagare','da_controllare':'Da controllare','non_valido':'Non valido','non verificata':'VIES non verificata','valida':'VIES valida','non valida':'VIES non valida',
+ 'da_preparare':'Da preparare','pronta_ritiro':'Pronta al ritiro','ritirata':'In viaggio','in_magazzino':'In magazzino','conforme':'Conforme','non_conforme':'Non conforme',
+ 'in_consegna':'In consegna','consegnata':'Consegnata','reso_fornitore':'Reso','consegnato':'Consegnato'} -%}
+<span class="badge {{ cls }}">{{ testi.get(s) or (s or '—')|replace('_',' ')|capitalize }}</span>
 {%- endmacro %}
+{% macro ico_categoria(slug) -%}{{ icona(slug if slug in ('alimentari','edilizia','imballaggi','tessile','arredo','elettronica') else 'scatola') }}{%- endmacro %}
 {% macro card_prodotto(p) %}
 <a class="prod" href="{{ url_for('prodotto', codice=p.codice_pubblico) }}">
-  {% if p.foto %}<img src="{{ url_for('media', nome=p.foto) }}" alt="">{% else %}<div class="nofoto">Nessuna foto</div>{% endif %}
+  <div class="foto">
+    {% if p.foto %}<img src="{{ url_for('media', nome=p.foto) }}" alt="{{ p.nome_pubblico }}" loading="lazy">{% else %}<div class="nofoto">Foto in arrivo</div>{% endif %}
+    {% if p.campioni != 'no' %}<span class="chip">{{ icona('campione') }}Campioni {{ 'gratuiti' if p.campioni == 'gratis' else 'disponibili' }}</span>{% endif %}
+  </div>
   <div class="corpo">
-    <span class="piccolo">{{ p.categoria }} · {{ p.codice_pubblico }}</span>
+    <span class="sopra">{{ p.categoria }} · {{ p.codice_pubblico }}</span>
     <span class="nome">{{ p.nome_pubblico }}</span>
-    <span class="prezzo">{{ p.prezzo|euro }} <span class="piccolo">/ {{ p.unita }} + IVA</span></span>
-    <span class="piccolo">Minimo {{ p.quantita_minima }} {{ p.unita }} · Origine: {{ p.origine }}</span>
-    {% if p.campioni != 'no' %}<span><span class="badge b-info">Campioni {{ 'gratuiti' if p.campioni == 'gratis' else 'a pagamento' }}</span></span>{% endif %}
+    <span class="meta">{{ icona('luogo') }}{{ p.origine }}</span>
+    <div class="piede">
+      <span class="prezzo">{{ p.prezzo|euro }}<br><small>per {{ p.unita }} · IVA esclusa</small></span>
+      <span class="moq">Minimo<b>{{ p.quantita_minima }} {{ p.unita }}</b></span>
+    </div>
   </div>
 </a>
 {% endmacro %}

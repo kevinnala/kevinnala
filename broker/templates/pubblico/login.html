@@ -1,12 +1,20 @@
-{% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}
+{% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}{% from "_icone.html" import icona with context %}
 {% block corpo %}
-<div class="card" style="max-width:420px;margin:auto">
-<h1>Accedi</h1>
-<form method="post">{{ csrf_input() }}
-  <label>Email</label><input type="email" name="email" required autofocus>
-  <label>Password</label><input type="password" name="password" required>
-  <button>Accedi</button>
-</form>
-<p class="piccolo">Non hai un account? <a href="{{ url_for('registrati', tipo='cliente') }}">Azienda acquirente</a> · <a href="{{ url_for('registrati', tipo='fornitore') }}">Fornitore</a></p>
+<div class="accesso">
+  <div class="lato-a">
+    <div><span class="sopra" style="color:#8a9099">Area riservata</span>
+    <h2 style="margin-top:14px">Clienti, fornitori e staff accedono da qui.</h2>
+    <p>Ordini, spedizioni, listini e pagamenti in un unico posto.</p></div>
+    <div class="garanzie"><div style="color:#c9ccd2">{{ icona('scudo') }}Connessione protetta</div></div>
+  </div>
+  <div class="lato-b">
+    <h1>Accedi</h1>
+    <form method="post">{{ csrf_input() }}
+      <label>Email</label><input type="email" name="email" required autofocus>
+      <label>Password</label><input type="password" name="password" required>
+      <button class="btn-largo" style="margin-top:22px">Accedi</button>
+    </form>
+    <p class="piccolo" style="margin-top:24px">Non hai un account? <a href="{{ url_for('registrati', tipo='cliente') }}">Azienda acquirente</a> · <a href="{{ url_for('registrati', tipo='fornitore') }}">Diventa fornitore</a></p>
+  </div>
 </div>
 {% endblock %}

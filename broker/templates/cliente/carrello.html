@@ -1,26 +1,32 @@
-{% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}
+{% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}{% from "_icone.html" import icona with context %}
 {% block corpo %}
-<h1>Carrello</h1>
+<span class="sopra">Ordine</span><h1 style="font-size:2.4rem;font-weight:400;margin-top:8px">Carrello</h1>
 {% if c.righe %}
-<table>
-<tr><th>Prodotto</th><th class="num">Quantita</th><th class="num">Prezzo unitario</th><th class="num">Totale</th><th></th></tr>
-{% for r in c.righe %}
-<tr><td><a href="{{ url_for('prodotto', codice=r.p.codice_pubblico) }}">{{ r.p.nome_pubblico }}</a>{% if r.campione %} <span class="badge b-info">campione</span>{% endif %}<br>
-<span class="piccolo">{{ r.p.codice_pubblico }} · origine {{ r.p.origine }}</span></td>
-<td class="num">{{ r.qta }} {{ r.p.unita }}</td><td class="num">{{ r.unit_v|euro }}</td><td class="num">{{ r.totale|euro }}</td>
-<td><form method="post" action="{{ url_for('carrello_rimuovi', indice=loop.index0) }}" class="inline">{{ csrf_input() }}<button class="btn-sec" style="margin:0;padding:4px 10px">Rimuovi</button></form></td></tr>
-{% endfor %}
-<tr><td colspan="3" class="num">Merce</td><td class="num">{{ c.merce|euro }}</td><td></td></tr>
-<tr><td colspan="3" class="num">Spedizione tramite il nostro magazzino ({{ c.n_spedizioni }} {{ 'collo/gruppo' if c.n_spedizioni == 1 else 'gruppi di colli' }})</td><td class="num">{{ c.spedizione|euro }}</td><td></td></tr>
-<tr><td colspan="3" class="num">IVA {{ c.aliquota|int }}% <span class="piccolo">({{ c.regime }})</span></td><td class="num">{{ c.iva|euro }}</td><td></td></tr>
-<tr><td colspan="3" class="num"><b>Totale</b></td><td class="num"><b>{{ c.totale|euro }}</b></td><td></td></tr>
-</table>
-<form method="post" action="{{ url_for('carrello_conferma') }}" class="card" style="margin-top:16px">{{ csrf_input() }}
-  <label>Indirizzo di consegna</label>
-  <input name="indirizzo_consegna" value="{{ cliente.ragione_sociale }}, {{ cliente.indirizzo or '' }}, {{ cliente.cap or '' }} {{ cliente.citta or '' }}, {{ PAESI[cliente.paese] }}">
-  <label>Metodo di pagamento</label>
-  <select name="metodo"><option value="carta">Carta di credito</option><option value="bonifico">Bonifico bancario anticipato</option></select>
-  <button class="btn-acc">Conferma ordine</button>
-</form>
-{% else %}<p>Il carrello e vuoto. <a href="{{ url_for('catalogo') }}">Vai al catalogo</a></p>{% endif %}
+<div class="due" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+  <div class="tabella"><table>
+    <thead><tr><th>Prodotto</th><th class="num">Quantita</th><th class="num">Prezzo</th><th class="num">Totale</th><th></th></tr></thead>
+    <tbody>{% for r in c.righe %}
+    <tr><td><a href="{{ url_for('prodotto', codice=r.p.codice_pubblico) }}"><b>{{ r.p.nome_pubblico }}</b></a>{% if r.campione %} <span class="badge b-info">Campione</span>{% endif %}<br>
+      <span class="piccolo">{{ r.p.codice_pubblico }} · {{ r.p.origine }}</span></td>
+      <td class="num">{{ r.qta }} {{ r.p.unita }}</td><td class="num">{{ r.unit_v|euro }}</td><td class="num"><b>{{ r.totale|euro }}</b></td>
+      <td class="num"><form method="post" action="{{ url_for('carrello_rimuovi', indice=loop.index0) }}" class="inline">{{ csrf_input() }}<button class="btn-sec btn-picc">Rimuovi</button></form></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  <form method="post" action="{{ url_for('carrello_conferma') }}" class="card">{{ csrf_input() }}
+    <h3>Riepilogo</h3>
+    <table class="chiave">
+      <tr><th>Merce</th><td class="num">{{ c.merce|euro }}</td></tr>
+      <tr><th>Spedizione ({{ c.n_spedizioni }} {{ 'gruppo' if c.n_spedizioni == 1 else 'gruppi' }} di colli)</th><td class="num">{{ c.spedizione|euro }}</td></tr>
+      <tr><th>IVA {{ c.aliquota|int }}%<br><span class="piccolo" style="font-weight:500">{{ c.regime }}</span></th><td class="num">{{ c.iva|euro }}</td></tr>
+      <tr class="totale"><th style="font-size:1rem;color:var(--ink)">Totale</th><td class="num"><span class="prezzo">{{ c.totale|euro }}</span></td></tr>
+    </table>
+    <label>Indirizzo di consegna</label>
+    <input name="indirizzo_consegna" value="{{ cliente.ragione_sociale }}, {{ cliente.indirizzo or '' }}, {{ cliente.cap or '' }} {{ cliente.citta or '' }}, {{ PAESI[cliente.paese] }}">
+    <label>Pagamento</label>
+    <select name="metodo"><option value="carta">Carta di credito</option><option value="bonifico">Bonifico bancario anticipato</option></select>
+    <button class="btn-largo" style="margin-top:20px">Conferma ordine {{ icona('freccia') }}</button>
+    <p class="aiuto">{{ icona('scudo') }} Il produttore viene pagato solo dopo che la merce ti e stata consegnata.</p>
+  </form>
+</div>
+{% else %}<div class="card" style="text-align:center;padding:48px">Il carrello e vuoto.<br><a class="btn" style="margin-top:16px" href="{{ url_for('catalogo') }}">Vai al catalogo</a></div>{% endif %}
 {% endblock %}

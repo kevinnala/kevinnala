@@ -1,19 +1,20 @@
-{% extends "base.html" %}{% from "_macro.html" import card_prodotto with context %}
+{% extends "base.html" %}{% from "_macro.html" import card_prodotto with context %}{% from "_icone.html" import icona with context %}
 {% block titolo %}Catalogo · {{ NOME }}{% endblock %}
 {% block corpo %}
-<h1>Catalogo</h1>
+<span class="sopra">Catalogo</span>
+<h1 style="font-size:2.6rem;font-weight:400;margin-top:8px">{% if cat %}{% for c in categorie if c.slug == cat %}{{ c.nome }}{% endfor %}{% else %}Tutti i prodotti{% endif %}</h1>
+<form class="cerca" method="get">
+  {% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}
+  <div class="campo">{{ icona('cerca') }}<input name="q" value="{{ q }}" placeholder="Cerca per nome o codice articolo"></div>
+  <select name="paese"><option value="">Tutti i paesi di origine</option>
+    {% for k, v in PAESI|dictsort(by='value') %}<option value="{{ k }}" {{ 'selected' if paese == k }}>{{ v }}</option>{% endfor %}
+  </select>
+  <button>Cerca</button>
+</form>
 <div class="cat">
   <a href="{{ url_for('catalogo', q=q, paese=paese) }}" class="{{ 'att' if not cat }}">Tutte</a>
   {% for c in categorie %}<a href="{{ url_for('catalogo', cat=c.slug, q=q, paese=paese) }}" class="{{ 'att' if cat == c.slug }}">{{ c.nome }}</a>{% endfor %}
 </div>
-<form class="filtri" method="get">
-  {% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}
-  <input name="q" value="{{ q }}" placeholder="Cerca per nome o codice" style="min-width:260px">
-  <select name="paese"><option value="">Tutti i paesi di origine</option>
-    {% for k, v in PAESI|dictsort(by='value') %}<option value="{{ k }}" {{ 'selected' if paese == k }}>{{ v }}</option>{% endfor %}
-  </select>
-  <button style="margin:0">Filtra</button>
-</form>
-<p class="piccolo">{{ prodotti|length }} prodotti · prezzi per unita, IVA esclusa, spedizione calcolata nel carrello</p>
-<div class="griglia">{% for p in prodotti %}{{ card_prodotto(p) }}{% else %}<p>Nessun prodotto trovato.</p>{% endfor %}</div>
+<p class="piccolo" style="margin:0 0 18px">{{ prodotti|length }} {{ 'prodotto' if prodotti|length == 1 else 'prodotti' }} · prezzi per unita, IVA esclusa · spedizione calcolata al carrello</p>
+<div class="griglia">{% for p in prodotti %}{{ card_prodotto(p) }}{% else %}<div class="card">Nessun prodotto trovato con questi filtri.</div>{% endfor %}</div>
 {% endblock %}

@@ -1,21 +1,29 @@
-{% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}
+{% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}{% from "_icone.html" import icona with context %}
 {% block corpo %}
-<h1>{{ f.ragione_sociale }}</h1>
-<div class="card">
-  Stato verifica: {{ stato_badge(f.stato) }}
-  {% if f.stato == 'bozza' %}<p>Completa i dati aziendali e carica i documenti obbligatori, poi invia la richiesta di verifica.
-     <a href="{{ url_for('fornitore_profilo') }}">Vai ad azienda e documenti →</a></p>
-  {% elif f.stato == 'in_verifica' %}<p>Stiamo verificando i tuoi documenti. Puoi gia caricare i prodotti: saranno pubblicati dopo l'approvazione.</p>
-  {% elif f.stato == 'rifiutato' %}<p>Verifica non superata. {{ f.note_admin or '' }} Correggi e invia di nuovo.</p>
-  {% elif f.stato == 'approvato' %}<p>Account verificato: i prodotti approvati sono visibili nel catalogo, in forma anonima.</p>{% endif %}
-  {% if mancanti %}<p class="piccolo">Documenti mancanti: {% for m in mancanti %}{{ TIPI_DOC[m] }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+<div class="testata"><div><span class="sopra">Area fornitore</span><h1>{{ f.ragione_sociale }}</h1></div>
+<a class="btn" href="{{ url_for('fornitore_prodotto') }}">{{ icona('piu') }}Nuovo prodotto</a></div>
+{% if f.stato != 'approvato' %}
+<div class="card evidenza" style="display:flex;gap:16px;align-items:flex-start">
+  <span style="color:var(--ambra)">{{ icona('scudo') }}</span>
+  <div><b>Verifica aziendale: {{ stato_badge(f.stato) }}</b>
+  {% if f.stato == 'bozza' %}<p class="piccolo" style="margin:6px 0 0">Completa i dati e carica i documenti obbligatori, poi invia la richiesta. <a href="{{ url_for('fornitore_profilo') }}">Vai ad azienda e documenti →</a></p>
+  {% elif f.stato == 'in_verifica' %}<p class="piccolo" style="margin:6px 0 0">Stiamo verificando i documenti. Intanto puoi caricare i prodotti: saranno pubblicati dopo l'approvazione.</p>
+  {% elif f.stato == 'rifiutato' %}<p class="piccolo" style="margin:6px 0 0">Verifica non superata. {{ f.note_admin or '' }} Correggi e invia di nuovo.</p>{% endif %}
+  {% if mancanti %}<p class="piccolo" style="margin:6px 0 0">Mancano: {% for m in mancanti %}{{ TIPI_DOC[m] }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}</div>
 </div>
+{% endif %}
 <div class="kpi">
-  <a href="{{ url_for('fornitore_prodotti') }}"><div class="v">{{ conti.prodotti }}</div>prodotti caricati ({{ conti.pubblicati }} pubblicati)</a>
-  <a href="{{ url_for('fornitore_spedizioni') }}"><div class="v">{{ conti.da_preparare }}</div>ordini da preparare</a>
-  <a href="{{ url_for('fornitore_pagamenti') }}"><div class="v">{{ conti.bloccati|euro }}</div>in attesa di consegna al cliente</a>
-  <a href="{{ url_for('fornitore_pagamenti') }}"><div class="v">{{ conti.da_ricevere|euro }}</div>da ricevere (merce consegnata)</a>
+  <a href="{{ url_for('fornitore_spedizioni') }}" class="principale"><span class="et">{{ icona('camion') }}Ordini da preparare</span><span class="v">{{ conti.da_preparare }}</span></a>
+  <a href="{{ url_for('fornitore_prodotti') }}"><span class="et">{{ icona('scatola') }}Prodotti pubblicati</span><span class="v">{{ conti.pubblicati }}<small class="piccolo"> / {{ conti.prodotti }}</small></span></a>
+  <a href="{{ url_for('fornitore_pagamenti') }}"><span class="et">{{ icona('orologio') }}In attesa di consegna</span><span class="v">{{ conti.bloccati|euro }}</span></a>
+  <a href="{{ url_for('fornitore_pagamenti') }}"><span class="et">{{ icona('portafoglio') }}Da ricevere</span><span class="v verde">{{ conti.da_ricevere|euro }}</span></a>
 </div>
-<div class="card piccolo">Come funziona: ricevi l'ordine senza i dati del cliente, prepari la merce e stampi l'etichetta con QR code,
-il nostro corriere la ritira e la porta al nostro magazzino per il controllo. Ti paghiamo quando la merce e consegnata al cliente finale.</div>
+<div class="card">
+  <h3>Come funziona</h3>
+  <div class="tre">
+    <div><span class="sopra">1 · Ordine</span><p class="piccolo">Ricevi l'ordine con i tuoi nomi e codici articolo, senza i dati del cliente finale.</p></div>
+    <div><span class="sopra">2 · Ritiro</span><p class="piccolo">Prepari la merce, stampi l'etichetta con QR e il corriere la porta al nostro magazzino.</p></div>
+    <div><span class="sopra">3 · Pagamento</span><p class="piccolo">Alla consegna al cliente il pagamento si sblocca e viene saldato entro i termini concordati.</p></div>
+  </div>
+</div>
 {% endblock %}

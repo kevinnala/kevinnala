@@ -1,25 +1,31 @@
-{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}{% from "_icone.html" import icona with context %}
 {% block corpo %}
-<h1>Ordine {{ o.codice }} {{ stato_badge(o.stato) }}</h1>
-<p>{{ o.ragione_sociale }} · {{ o.paese }}{{ o.piva }} {{ stato_badge(o.vies_esito) }} · pagamento: {{ o.metodo_pagamento }} · PIN consegna {{ o.pin_consegna }}</p>
+<p class="piccolo" style="margin-top:0"><a href="{{ url_for('admin_ordini') }}">Ordini</a> / {{ o.codice }}</p>
+<div class="testata"><div><span class="sopra">{{ o.ragione_sociale }} · {{ o.paese }}{{ o.piva }}</span><h1 class="mono">{{ o.codice }} {{ stato_badge(o.stato) }}</h1></div>
 {% if o.stato == 'in_attesa_pagamento' %}
-<form method="post" class="card">{{ csrf_input() }}
-  <button name="azione" value="pagato" class="btn-ok">Pagamento ricevuto: avvia l'ordine</button>
-  <button name="azione" value="annulla" class="btn-err">Annulla ordine</button>
-</form>{% endif %}
-<table>
-<tr><th>Prodotto</th><th>Fornitore</th><th class="num">Qta</th><th class="num">Costo forn.</th><th class="num">Prezzo vendita</th><th class="num">Provv. %</th><th class="num">Guadagno</th></tr>
-{% for r in righe %}<tr><td>{{ r.nome_pubblico }}{% if r.campione %} <span class="badge b-info">campione</span>{% endif %}<br><span class="piccolo">{{ r.nome_fornitore }}</span></td>
+<form method="post" class="gruppo-btn" style="margin:0">{{ csrf_input() }}
+  <button name="azione" value="annulla" class="btn-err">Annulla</button>
+  <button name="azione" value="pagato" class="btn-ok">{{ icona('spunta') }}Pagamento ricevuto</button>
+</form>{% endif %}</div>
+<div class="kpi">
+  <div><span class="et">Incassato dal cliente</span><span class="v">{{ o.totale|euro }}</span><span class="piccolo">{{ o.regime_iva }}</span></div>
+  <div><span class="et">Da pagare ai fornitori</span><span class="v">{{ (o.imponibile_merce - margine)|euro }}</span></div>
+  <div class="principale"><span class="et">Provvigione</span><span class="v" style="color:#7fd1b9">{{ margine|euro }}</span></div>
+  <div><span class="et">PIN consegna</span><span class="v mono">{{ o.pin_consegna }}</span></div>
+</div>
+<div class="tabella"><table>
+<thead><tr><th>Prodotto</th><th>Fornitore</th><th class="num">Quantita</th><th class="num">Costo</th><th class="num">Vendita</th><th class="num">%</th><th class="num">Guadagno</th></tr></thead>
+<tbody>{% for r in righe %}<tr><td><b>{{ r.nome_pubblico }}</b>{% if r.campione %} <span class="badge b-info">Campione</span>{% endif %}<br><span class="piccolo">{{ r.nome_fornitore }}</span></td>
 <td>{{ r.ragione_sociale }}</td><td class="num">{{ r.quantita }} {{ r.unita }}</td><td class="num">{{ r.prezzo_fornitore|euro }}</td><td class="num">{{ r.prezzo_vendita|euro }}</td>
-<td class="num">{{ r.provvigione }}</td><td class="num">{{ ((r.prezzo_vendita - r.prezzo_fornitore) * r.quantita)|euro }}</td></tr>{% endfor %}
-<tr><td colspan="6" class="num">Merce / Spedizione / IVA ({{ o.regime_iva }})</td><td class="num">{{ o.imponibile_merce|euro }} / {{ o.spedizione|euro }} / {{ o.iva|euro }}</td></tr>
-<tr><td colspan="6" class="num"><b>Totale incassato · Provvigione</b></td><td class="num"><b>{{ o.totale|euro }} · {{ margine|euro }}</b></td></tr>
-</table>
+<td class="num">{{ r.provvigione|round(1) }}</td><td class="num" style="color:var(--verde);font-weight:700">{{ ((r.prezzo_vendita - r.prezzo_fornitore) * r.quantita)|euro }}</td></tr>{% endfor %}
+<tr><td colspan="6" class="num piccolo">Merce · spedizione · IVA</td><td class="num">{{ o.imponibile_merce|euro }} · {{ o.spedizione|euro }} · {{ o.iva|euro }}</td></tr></tbody>
+</table></div>
 <h2>Spedizioni</h2>
-<table><tr><th>Tracking</th><th>Fornitore</th><th>Stato</th><th class="num">Da pagare al fornitore</th><th>Pagamento</th><th></th></tr>
-{% for s in spedizioni %}<tr><td>{{ s.tracking }}</td><td>{{ s.ragione_sociale }}</td><td>{{ stato_badge(s.stato) }}</td><td class="num">{{ (s.importo or 0)|euro }}</td>
-<td>{{ stato_badge(s.stato_pag) }}</td><td><a href="{{ url_for('scan_spedizione', token=s.token_scan) }}">Gestisci</a></td></tr>
-{% else %}<tr><td colspan="6">Le spedizioni vengono create quando l'ordine risulta pagato.</td></tr>{% endfor %}
-</table>
-<p class="piccolo">Consegna a: {{ o.indirizzo_consegna }}</p>
+<div class="tabella"><table>
+<thead><tr><th>Tracking</th><th>Fornitore</th><th>Stato</th><th class="num">Al fornitore</th><th>Pagamento</th><th></th></tr></thead>
+<tbody>{% for s in spedizioni %}<tr><td class="mono"><b>{{ s.tracking }}</b></td><td>{{ s.ragione_sociale }}</td><td>{{ stato_badge(s.stato) }}</td><td class="num">{{ (s.importo or 0)|euro }}</td>
+<td>{{ stato_badge(s.stato_pag) }}</td><td class="num"><a class="btn btn-sec btn-picc" href="{{ url_for('scan_spedizione', token=s.token_scan) }}">Gestisci</a></td></tr>
+{% else %}<tr><td colspan="6" style="text-align:center;padding:30px">Le spedizioni vengono create quando l'ordine risulta pagato.</td></tr>{% endfor %}</tbody>
+</table></div>
+<p class="piccolo">{{ icona('luogo') }} Consegna a: {{ o.indirizzo_consegna }}</p>
 {% endblock %}

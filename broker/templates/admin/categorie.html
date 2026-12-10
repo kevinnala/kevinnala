@@ -1,13 +1,15 @@
-{% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, ico_categoria with context %}
 {% block corpo %}
-<h1>Categorie</h1>
-<p class="piccolo">Provvigione generale: {{ generale }}%. Puoi impostarne una diversa per categoria (e per singolo prodotto).</p>
-<table><tr><th>Nome</th><th>Provvigione %</th><th class="num">Prodotti</th><th></th></tr>
-{% for c in categorie %}
-<tr><td><form method="post" id="c{{ c.id }}">{{ csrf_input() }}<input type="hidden" name="id" value="{{ c.id }}"></form>
-<input form="c{{ c.id }}" name="nome" value="{{ c.nome }}"></td><td><input form="c{{ c.id }}" name="provvigione" value="{{ c.provvigione if c.provvigione is not none else '' }}" placeholder="{{ generale }} (generale)"></td>
-<td class="num">{{ c.n }}</td><td><button form="c{{ c.id }}" style="margin:0">Salva</button></td></tr>
+<div class="testata"><div><span class="sopra">Offerta</span><h1>Categorie</h1><p>Provvigione generale {{ generale }}%. Puoi impostarne una diversa per categoria e per singolo prodotto.</p></div></div>
+<div class="tabella"><table>
+<thead><tr><th></th><th>Nome</th><th>Provvigione %</th><th class="num">Prodotti</th><th></th></tr></thead>
+<tbody>{% for c in categorie %}
+<tr><td style="width:50px;color:var(--verde)">{{ ico_categoria(c.slug) }}</td>
+<td><form method="post" id="c{{ c.id }}">{{ csrf_input() }}<input type="hidden" name="id" value="{{ c.id }}"></form><input form="c{{ c.id }}" name="nome" value="{{ c.nome }}"></td>
+<td><input form="c{{ c.id }}" name="provvigione" value="{{ c.provvigione if c.provvigione is not none else '' }}" placeholder="{{ generale }} (generale)"></td>
+<td class="num">{{ c.n }}</td><td class="num"><button form="c{{ c.id }}" class="btn-sec btn-picc">Salva</button></td></tr>
 {% endfor %}
-<tr><td><form method="post" id="cnuova">{{ csrf_input() }}</form><input form="cnuova" name="nome" placeholder="Nuova categoria" required></td><td><input form="cnuova" name="provvigione" placeholder="{{ generale }} (generale)"></td><td></td><td><button form="cnuova" style="margin:0">Aggiungi</button></td></tr>
-</table>
+<tr><td></td><td><form method="post" id="cnuova">{{ csrf_input() }}</form><input form="cnuova" name="nome" placeholder="Nuova categoria" required></td>
+<td><input form="cnuova" name="provvigione" placeholder="{{ generale }} (generale)"></td><td></td><td class="num"><button form="cnuova" class="btn-picc">Aggiungi</button></td></tr>
+</tbody></table></div>
 {% endblock %}

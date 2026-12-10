@@ -1,15 +1,19 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% from "_icone.html" import icona with context %}
 {% block corpo %}
-<h1>Pannello di controllo</h1>
+<div class="testata"><div><span class="sopra">Panoramica</span><h1>Buongiorno</h1><p>Ecco cosa richiede la tua attenzione oggi.</p></div></div>
 <div class="kpi">
-  <a href="{{ url_for('admin_fornitori', stato='in_verifica') }}"><div class="v">{{ conti.fornitori_verifica }}</div>fornitori da verificare</a>
-  <a href="{{ url_for('admin_prodotti') }}"><div class="v">{{ conti.prodotti_revisione }}</div>prodotti da revisionare</a>
-  <a href="{{ url_for('admin_ordini') }}"><div class="v">{{ conti.ordini_da_pagare }}</div>ordini in attesa di pagamento</a>
-  <a href="{{ url_for('admin_spedizioni') }}"><div class="v">{{ conti.in_magazzino }}</div>spedizioni in magazzino</a>
-  <a href="{{ url_for('admin_spedizioni') }}"><div class="v" style="color:var(--err)">{{ conti.non_conformi }}</div>non conformita aperte</a>
-  <a href="{{ url_for('admin_pagamenti') }}"><div class="v">{{ conti.pagamenti_da_fare|euro }}</div>da pagare ai fornitori</a>
-  <div class="k"><div class="v">{{ conti.venduto|euro }}</div>merce venduta (imponibile)</div>
-  <div class="k"><div class="v" style="color:var(--ok)">{{ conti.provvigioni|euro }}</div>provvigioni maturate</div>
+  <div class="principale"><span class="et">{{ icona('euro') }}Provvigioni maturate</span><span class="v">{{ conti.provvigioni|euro }}</span><span class="piccolo" style="color:#a9aeb6">su {{ conti.venduto|euro }} di merce venduta</span></div>
+  <a href="{{ url_for('admin_pagamenti') }}"><span class="et">{{ icona('portafoglio') }}Da pagare ai fornitori</span><span class="v">{{ conti.pagamenti_da_fare|euro }}</span></a>
+  <a href="{{ url_for('admin_ordini') }}"><span class="et">{{ icona('orologio') }}Ordini in attesa di pagamento</span><span class="v">{{ conti.ordini_da_pagare }}</span></a>
+  <a href="{{ url_for('admin_spedizioni') }}"><span class="et">{{ icona('magazzino') }}Spedizioni in magazzino</span><span class="v">{{ conti.in_magazzino }}</span></a>
 </div>
-<p><a href="{{ url_for('admin_utenti') }}">Gestisci utenti staff e magazzino</a></p>
+<h2>Da fare</h2>
+<div class="tre">
+  <a class="card" href="{{ url_for('admin_fornitori', stato='in_verifica') }}" style="color:var(--ink);text-decoration:none">
+    <span class="sopra">{{ icona('scudo') }} Verifiche</span><div class="prezzo" style="font-size:2.2rem;margin:10px 0 4px">{{ conti.fornitori_verifica }}</div><span class="piccolo">fornitori in attesa di approvazione</span></a>
+  <a class="card" href="{{ url_for('admin_prodotti') }}" style="color:var(--ink);text-decoration:none">
+    <span class="sopra">{{ icona('scatola') }} Revisione</span><div class="prezzo" style="font-size:2.2rem;margin:10px 0 4px">{{ conti.prodotti_revisione }}</div><span class="piccolo">prodotti da nominare e pubblicare</span></a>
+  <a class="card" href="{{ url_for('admin_spedizioni') }}" style="color:var(--ink);text-decoration:none;{{ 'border-color:var(--rosso)' if conti.non_conformi }}">
+    <span class="sopra" style="{{ 'color:var(--rosso)' if conti.non_conformi }}">{{ icona('avviso') }} Non conformita</span><div class="prezzo" style="font-size:2.2rem;margin:10px 0 4px;{{ 'color:var(--rosso)' if conti.non_conformi }}">{{ conti.non_conformi }}</div><span class="piccolo">spedizioni bloccate al controllo</span></a>
+</div>
 {% endblock %}

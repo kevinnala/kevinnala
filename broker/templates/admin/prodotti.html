@@ -1,14 +1,15 @@
 {% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}
 {% block corpo %}
-<h1>Prodotti</h1>
-<div class="cat">{% for s in ['in_revisione','pubblicato','rifiutato','sospeso','tutti'] %}
-<a href="{{ url_for('admin_prodotti', stato=s) }}" class="{{ 'att' if stato == s }}">{{ s|replace('_',' ') }}</a>{% endfor %}</div>
-<table><tr><th></th><th>Nome fornitore</th><th>Nome pubblico</th><th>Fornitore</th><th>Categoria</th><th class="num">Prezzo forn.</th><th>Stato</th></tr>
-{% for p in prodotti %}
-<tr><td>{% if p.foto %}<img src="{{ url_for('media', nome=p.foto) }}" style="width:56px;height:42px;object-fit:cover;border-radius:4px">{% endif %}</td>
-<td><a href="{{ url_for('admin_prodotto', pid=p.id) }}">{{ p.nome_fornitore }}</a></td><td>{{ p.nome_pubblico or '—' }}</td>
-<td>{{ p.ragione_sociale }} {% if p.stato_fornitore != 'approvato' %}{{ stato_badge(p.stato_fornitore) }}{% endif %}</td>
+<div class="testata"><div><span class="sopra">Offerta</span><h1>Prodotti</h1></div></div>
+<div class="schede">{% for s, t in [('in_revisione','Da revisionare'),('pubblicato','Pubblicati'),('rifiutato','Rifiutati'),('sospeso','Sospesi'),('tutti','Tutti')] %}
+<a href="{{ url_for('admin_prodotti', stato=s) }}" class="{{ 'att' if stato == s }}">{{ t }}</a>{% endfor %}</div>
+<div class="tabella"><table>
+<thead><tr><th></th><th>Nome del fornitore</th><th>Nome pubblico</th><th>Fornitore</th><th>Categoria</th><th class="num">Prezzo fornitore</th><th>Stato</th></tr></thead>
+<tbody>{% for p in prodotti %}
+<tr><td style="width:68px">{% if p.foto %}<img class="miniatura" src="{{ url_for('media', nome=p.foto) }}" alt="">{% else %}<div class="miniatura"></div>{% endif %}</td>
+<td><a href="{{ url_for('admin_prodotto', pid=p.id) }}"><b>{{ p.nome_fornitore }}</b></a></td><td>{{ p.nome_pubblico or '—' }}<br><span class="piccolo mono">{{ p.codice_pubblico or '' }}</span></td>
+<td>{{ p.ragione_sociale }}{% if p.stato_fornitore != 'approvato' %}<br>{{ stato_badge(p.stato_fornitore) }}{% endif %}</td>
 <td>{{ p.categoria or '—' }}</td><td class="num">{{ p.prezzo_fornitore|euro }}</td><td>{{ stato_badge(p.stato) }}</td></tr>
-{% else %}<tr><td colspan="7">Nessun prodotto.</td></tr>{% endfor %}
-</table>
+{% else %}<tr><td colspan="7" style="text-align:center;padding:40px">Nessun prodotto in questa lista.</td></tr>{% endfor %}</tbody>
+</table></div>
 {% endblock %}

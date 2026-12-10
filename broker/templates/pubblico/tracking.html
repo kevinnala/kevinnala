@@ -1,20 +1,27 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% from "_icone.html" import icona with context %}
 {% block titolo %}Traccia spedizione · {{ NOME }}{% endblock %}
 {% block corpo %}
-<h1>Traccia la tua spedizione</h1>
-<form class="filtri" method="get">
-  <input name="codice" value="{{ codice }}" placeholder="Codice di tracking (es. TRK...)" style="min-width:300px" required>
-  <button style="margin:0">Cerca</button>
-</form>
+<section class="track-hero">
+  <span class="sopra" style="color:#8a9099">Tracciamento</span>
+  <h1>Dov'e la tua merce?</h1>
+  <form method="get"><input name="codice" value="{{ codice }}" placeholder="TRK000000000" required><button>Traccia</button></form>
+</section>
 {% if sped %}
-<div class="card">
-  <h2 style="margin-top:0">{{ sped.tracking }}</h2>
-  <p>Stato attuale: <b>{{ STATI[sped.stato][1] }}</b></p>
-  <ul class="timeline">
-  {% for e in eventi %}
-    <li><b>{{ STATI[e.stato][1] }}</b>{% if e.luogo %} · {{ e.luogo }}{% endif %}<br><span class="piccolo">{{ e.quando }}</span></li>
-  {% endfor %}
-  </ul>
+{% set fasi = [('Preparazione', ['da_preparare','pronta_ritiro']), ('Verso il magazzino', ['ritirata']), ('Controllo qualita', ['in_magazzino','conforme','non_conforme']), ('In consegna', ['in_consegna']), ('Consegnata', ['consegnata'])] %}
+{% set ns = namespace(idx=0) %}{% for nome, st in fasi %}{% if sped.stato in st %}{% set ns.idx = loop.index %}{% endif %}{% endfor %}
+<div class="due">
+  <div class="card">
+    <span class="sopra">Spedizione</span>
+    <div class="codice-grande" style="margin:6px 0 4px">{{ sped.tracking }}</div>
+    <h2 style="margin:10px 0 0">{{ STATI[sped.stato][1] }}</h2>
+    <div class="progresso">{% for nome, st in fasi %}<div class="{{ 'fatto' if loop.index <= ns.idx }}">{{ nome }}</div>{% endfor %}</div>
+  </div>
+  <div class="card">
+    <h3>Cronologia</h3>
+    <ul class="timeline">
+    {% for e in eventi %}<li><b>{{ STATI[e.stato][1] }}</b><br><span class="piccolo">{{ e.quando[:16] }}{% if e.luogo %} · {{ e.luogo }}{% endif %}</span></li>{% endfor %}
+    </ul>
+  </div>
 </div>
 {% endif %}
 {% endblock %}

@@ -1,28 +1,39 @@
 {% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}
 {% block corpo %}
-<h1>Impostazioni</h1>
-<form method="post" class="card" style="max-width:720px">{{ csrf_input() }}
-  <h2 style="margin-top:0">Provvigione</h2>
+<div class="testata"><div><span class="sopra">Sistema</span><h1>Impostazioni</h1></div></div>
+<form method="post">{{ csrf_input() }}
+<div class="due">
+<div class="card">
+  <h3>Provvigione</h3>
   <div class="riga">
     <div><label>Provvigione generale %</label><input name="provvigione" value="{{ v.provvigione }}"></div>
-    <div><label>Come si calcola</label><select name="modo_provvigione">
-      <option value="venduto" {{ 'selected' if v.modo_provvigione == 'venduto' }}>Percentuale sul prezzo di vendita</option>
-      <option value="costo" {{ 'selected' if v.modo_provvigione == 'costo' }}>Ricarico sul prezzo del fornitore</option></select></div>
+    <div><label>Calcolo</label><select name="modo_provvigione">
+      <option value="venduto" {{ 'selected' if v.modo_provvigione == 'venduto' }}>Sul prezzo di vendita</option>
+      <option value="costo" {{ 'selected' if v.modo_provvigione == 'costo' }}>Ricarico sul costo</option></select></div>
   </div>
-  <p class="piccolo">Esempio con prezzo fornitore € 1.000: "sul venduto" → prezzo = 1.000 ÷ (1 − {{ v.provvigione }}%);
-  "ricarico" → prezzo = 1.000 × (1 + {{ v.provvigione }}%). Con le impostazioni attuali il cliente paga
-  <b>{{ (esempio.venduto or esempio.costo)|euro }}</b>. Gli ordini gia fatti non cambiano.</p>
-  <h2>Spedizione (per gruppo di colli di ogni fornitore)</h2>
-  <div class="riga">
-    <div><label>Quota fissa €</label><input name="sped_base" value="{{ v.sped_base }}"></div>
-    <div><label>€ per kg</label><input name="sped_kg" value="{{ v.sped_kg }}"></div>
-    <div><label>Supplemento fuori Italia €</label><input name="sped_estero_extra" value="{{ v.sped_estero_extra }}"></div>
+  <div class="card scura" style="margin:18px 0 0;padding:18px 20px">
+    <span class="sopra" style="color:#8a9099">Esempio · prodotto da € 1.000 del fornitore</span>
+    <div class="prezzo" style="color:#fff;margin-top:8px">{{ (esempio.venduto or esempio.costo)|euro }} <small style="color:#a9aeb6">pagati dal cliente</small></div>
+    <p class="piccolo" style="color:#a9aeb6;margin:8px 0 0">"Sul venduto": costo ÷ (1 − {{ v.provvigione }}%). "Ricarico": costo × (1 + {{ v.provvigione }}%). Gli ordini gia fatti non cambiano.</p>
   </div>
-  <h2>Fornitori e magazzino</h2>
-  <div class="riga">
-    <div><label>Giorni per pagare il fornitore dopo la consegna</label><input name="giorni_pagamento" value="{{ v.giorni_pagamento }}"></div>
-    <div><label>Nome / indirizzo del magazzino</label><input name="magazzino" value="{{ v.magazzino }}"></div>
+</div>
+<div>
+  <div class="card">
+    <h3>Spedizione</h3>
+    <p class="piccolo" style="margin-top:0">Per ogni gruppo di colli di un fornitore.</p>
+    <div class="riga">
+      <div><label>Quota fissa €</label><input name="sped_base" value="{{ v.sped_base }}"></div>
+      <div><label>€ per kg</label><input name="sped_kg" value="{{ v.sped_kg }}"></div>
+      <div><label>Extra estero €</label><input name="sped_estero_extra" value="{{ v.sped_estero_extra }}"></div>
+    </div>
   </div>
-  <button>Salva</button>
+  <div class="card">
+    <h3>Fornitori e magazzino</h3>
+    <label>Giorni per pagare il fornitore dopo la consegna</label><input name="giorni_pagamento" value="{{ v.giorni_pagamento }}">
+    <label>Nome o indirizzo del magazzino</label><input name="magazzino" value="{{ v.magazzino }}">
+  </div>
+  <button class="btn-largo">Salva impostazioni</button>
+</div>
+</div>
 </form>
 {% endblock %}

@@ -1,44 +1,51 @@
-{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}{% from "_icone.html" import icona with context %}
 {% block corpo %}
-<h1>{{ f.ragione_sociale }} {{ stato_badge(f.stato) }}</h1>
+<p class="piccolo" style="margin-top:0"><a href="{{ url_for('admin_fornitori') }}">Fornitori</a> / {{ f.ragione_sociale }}</p>
+<div class="testata"><div><span class="sopra">Fornitore F{{ '%04d'|format(f.id) }}</span><h1>{{ f.ragione_sociale }} {{ stato_badge(f.stato) }}</h1></div></div>
 <div class="due">
 <div>
   <div class="card">
-    <table>
-      <tr><th>P.IVA</th><td>{{ f.paese }}{{ f.piva }} {{ stato_badge(f.vies_esito) }}
-        <form method="post" class="inline">{{ csrf_input() }}<button name="azione" value="vies" class="btn-sec" style="margin:0 0 0 8px;padding:3px 10px">Verifica VIES</button></form></td></tr>
-      <tr><th>Sede</th><td>{{ f.indirizzo or '—' }}, {{ f.cap or '' }} {{ f.citta or '' }} ({{ PAESI[f.paese] }})</td></tr>
-      <tr><th>Legale rappr.</th><td>{{ f.legale_rappresentante or '—' }}</td></tr>
-      <tr><th>Contatti</th><td>{{ f.email }} · {{ f.pec or '' }} · {{ f.telefono or '' }}</td></tr>
-      <tr><th>IBAN</th><td>{{ f.iban or '—' }}</td></tr>
-      <tr><th>Registrato</th><td>{{ f.creato }}</td></tr>
+    <h3>Anagrafica</h3>
+    <table class="chiave">
+      <tr><th>Partita IVA</th><td><span class="mono">{{ f.paese }}{{ f.piva }}</span> {{ stato_badge(f.vies_esito) }}
+        <form method="post" class="inline">{{ csrf_input() }}<button name="azione" value="vies" class="btn-sec btn-picc" style="margin-left:6px">Verifica su VIES</button></form></td></tr>
+      <tr><th>Sede</th><td>{{ f.indirizzo or '—' }}, {{ f.cap or '' }} {{ f.citta or '' }} · {{ PAESI[f.paese] }}</td></tr>
+      <tr><th>Legale rappresentante</th><td>{{ f.legale_rappresentante or '—' }}</td></tr>
+      <tr><th>Contatti</th><td>{{ f.email }}<br>{{ f.pec or '' }} {{ f.telefono or '' }}</td></tr>
+      <tr><th>IBAN</th><td class="mono">{{ f.iban or '—' }}</td></tr>
+      <tr><th>Registrato il</th><td>{{ f.creato[:10] }}</td></tr>
     </table>
-    <p class="piccolo">Controlli consigliati: visura camerale (stato "attiva", oggetto sociale coerente, assenza di procedure concorsuali),
-    corrispondenza tra legale rappresentante e documento, IBAN intestato all'azienda, P.IVA valida in VIES.</p>
-    <form method="post" class="filtri">{{ csrf_input() }}<input type="hidden" name="azione" value="regione">
-      <div><label>Zona di origine mostrata ai clienti</label><input name="regione" value="{{ f.regione or '' }}"></div><button style="margin:0">Salva</button></form>
+    <form method="post" style="display:flex;gap:10px;align-items:flex-end;border-top:1px solid var(--linea);margin-top:14px">{{ csrf_input() }}<input type="hidden" name="azione" value="regione">
+      <div style="flex:1"><label>Zona di origine mostrata ai clienti</label><input name="regione" value="{{ f.regione or '' }}"></div><button class="btn-sec">Salva</button></form>
   </div>
   <div class="card">
-    <h2 style="margin-top:0">Documenti</h2>
-    {% if mancanti %}<p class="flash errore">Mancano: {% for m in mancanti %}{{ TIPI_DOC[m] }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
-    <table>{% for d in docs %}<tr><td><a href="{{ url_for('admin_documento', did=d.id) }}" target="_blank">{{ TIPI_DOC[d.tipo] }}</a><br><span class="piccolo">{{ d.nome_originale }} · {{ d.caricato }}</span></td>
-      <td>{{ stato_badge(d.stato) }}</td>
-      <td><form method="post" class="inline">{{ csrf_input() }}<input type="hidden" name="azione" value="documento"><input type="hidden" name="doc_id" value="{{ d.id }}">
-        <button name="stato_doc" value="valido" class="btn-ok" style="margin:0;padding:3px 8px">Valido</button>
-        <button name="stato_doc" value="non_valido" class="btn-err" style="margin:0;padding:3px 8px">Non valido</button></form></td></tr>
-    {% else %}<tr><td>Nessun documento.</td></tr>{% endfor %}</table>
+    <h3>Documenti</h3>
+    {% if mancanti %}<div class="flash errore" style="margin-bottom:8px">{{ icona('avviso') }}Mancano: {% for m in mancanti %}{{ TIPI_DOC[m] }}{{ ', ' if not loop.last }}{% endfor %}</div>{% endif %}
+    {% for d in docs %}<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--linea);flex-wrap:wrap">
+      <span style="color:var(--muto)">{{ icona('documento') }}</span>
+      <div style="flex:1;min-width:180px"><a href="{{ url_for('admin_documento', did=d.id) }}" target="_blank"><b>{{ TIPI_DOC[d.tipo] }}</b></a><br><span class="piccolo">{{ d.nome_originale }} · {{ d.caricato[:10] }}</span></div>
+      {{ stato_badge(d.stato) }}
+      <form method="post" class="inline">{{ csrf_input() }}<input type="hidden" name="azione" value="documento"><input type="hidden" name="doc_id" value="{{ d.id }}">
+        <button name="stato_doc" value="valido" class="btn-ok btn-picc">Valido</button>
+        <button name="stato_doc" value="non_valido" class="btn-err btn-picc">Non valido</button></form></div>
+    {% else %}<p class="piccolo">Nessun documento caricato.</p>{% endfor %}
   </div>
 </div>
 <div>
   <form method="post" class="card">{{ csrf_input() }}
-    <h2 style="margin-top:0">Decisione</h2>
+    <h3>Decisione</h3>
+    <p class="piccolo" style="margin-top:0">Controlla: visura "attiva" con oggetto sociale coerente e senza procedure concorsuali, legale rappresentante uguale al documento, IBAN intestato all'azienda, P.IVA valida su VIES.</p>
     <label>Note (visibili al fornitore in caso di rifiuto)</label><textarea name="note_admin">{{ f.note_admin or '' }}</textarea>
-    <button name="azione" value="approvato" class="btn-ok">Approva</button>
-    <button name="azione" value="rifiutato" class="btn-err">Rifiuta</button>
-    <button name="azione" value="sospeso" class="btn-sec">Sospendi</button>
+    <div class="gruppo-btn">
+      <button name="azione" value="approvato" class="btn-ok">{{ icona('spunta') }}Approva</button>
+      <button name="azione" value="rifiutato" class="btn-err">Rifiuta</button>
+      <button name="azione" value="sospeso" class="btn-sec">Sospendi</button>
+    </div>
   </form>
-  <div class="card"><h2 style="margin-top:0">Prodotti ({{ prodotti|length }})</h2>
-    <table>{% for p in prodotti %}<tr><td><a href="{{ url_for('admin_prodotto', pid=p.id) }}">{{ p.nome_fornitore }}</a><br><span class="piccolo">{{ p.nome_pubblico or 'nome pubblico da assegnare' }}</span></td><td>{{ stato_badge(p.stato) }}</td></tr>{% endfor %}</table>
+  <div class="card"><h3>Prodotti ({{ prodotti|length }})</h3>
+    {% for p in prodotti %}<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--linea)">
+      <div><a href="{{ url_for('admin_prodotto', pid=p.id) }}"><b>{{ p.nome_fornitore }}</b></a><br><span class="piccolo">{{ p.nome_pubblico or 'Nome pubblico da assegnare' }}</span></div>{{ stato_badge(p.stato) }}</div>
+    {% else %}<p class="piccolo">Nessun prodotto.</p>{% endfor %}
   </div>
 </div>
 </div>

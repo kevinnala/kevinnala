@@ -1,22 +1,44 @@
-{% extends "base.html" %}{% from "_macro.html" import card_prodotto with context %}
+{% extends "base.html" %}{% from "_macro.html" import card_prodotto, ico_categoria with context %}{% from "_icone.html" import icona with context %}
 {% block corpo %}
-<div class="hero">
-  <h1>Forniture all'ingrosso da produttori europei verificati</h1>
-  <p>Un solo interlocutore per acquistare in tutta Europa: selezioniamo fornitori con documenti verificati,
-  controlliamo la merce nel nostro magazzino e la consegniamo noi alla tua azienda. Tracciamento in tempo reale su ogni spedizione.</p>
-  <a class="btn btn-acc" href="{{ url_for('catalogo') }}">Sfoglia il catalogo</a>
-  {% if not utente %}<a class="btn btn-sec" href="{{ url_for('registrati', tipo='cliente') }}">Registra la tua azienda</a>{% endif %}
-</div>
-<div class="passi">
-  <div><b>1</b>Ordini al prezzo indicato, IVA esclusa, rispettando le quantita minime.</div>
-  <div><b>2</b>Il produttore prepara la merce e la invia al nostro magazzino.</div>
-  <div><b>3</b>Controlliamo la conformita di ogni collo prima della partenza.</div>
-  <div><b>4</b>Consegniamo noi: segui la spedizione con il codice di tracking.</div>
-</div>
-<h2>Categorie</h2>
-<div class="cat">
-{% for c in categorie %}<a href="{{ url_for('catalogo', cat=c.slug) }}">{{ c.nome }} ({{ c.n }})</a>{% endfor %}
-</div>
-<h2>Ultimi prodotti</h2>
+<section class="hero">
+  <div class="testo">
+    <span class="sopra">Ingrosso B2B · Unione Europea</span>
+    <h1>Compra all'ingrosso dai produttori europei. <em>Al resto pensiamo noi.</em></h1>
+    <p>Selezioniamo produttori con documenti verificati, controlliamo ogni collo nel nostro magazzino e consegniamo
+    alla tua azienda. Un solo fornitore, una sola fattura, tracciamento in tempo reale.</p>
+    <div class="gruppo-btn">
+      <a class="btn" href="{{ url_for('catalogo') }}">Esplora il catalogo {{ icona('freccia') }}</a>
+      {% if not utente %}<a class="btn btn-sec" href="{{ url_for('registrati', tipo='cliente') }}">Apri un conto aziendale</a>{% endif %}
+    </div>
+  </div>
+  <div class="pannello">
+    <div>
+      <span class="sopra" style="color:#8a9099">Oggi in catalogo</span>
+      <div class="num" style="margin-top:12px">{{ stats.prodotti }} <small>prodotti</small></div>
+      <div class="piccolo" style="color:#a9aeb6;margin-top:8px">da {{ stats.fornitori }} produttori verificati in {{ stats.paesi }} {{ 'paese' if stats.paesi == 1 else 'paesi' }} UE</div>
+    </div>
+    <ul>
+      <li>{{ icona('scudo') }}<span>Fornitori verificati: visura camerale, P.IVA su VIES, legale rappresentante</span></li>
+      <li>{{ icona('magazzino') }}<span>Controllo di conformita su ogni collo prima della consegna</span></li>
+      <li>{{ icona('qr') }}<span>Tracciamento con QR code dal ritiro alla consegna, conferma con PIN</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fascia" id="come-funziona">
+  <div><span class="n">01</span><b>Scegli e ordina</b><span>Prezzi chiari IVA esclusa, quantita minime indicate, campioni su richiesta.</span></div>
+  <div><span class="n">02</span><b>Il produttore prepara</b><span>La merce parte verso il nostro magazzino con etichetta tracciata.</span></div>
+  <div><span class="n">03</span><b>Controlliamo noi</b><span>Verifichiamo quantita, integrita e conformita di ogni collo.</span></div>
+  <div><span class="n">04</span><b>Consegniamo noi</b><span>Segui la spedizione e conferma la ricezione con il tuo PIN.</span></div>
+</section>
+
+<div class="sezione-tit"><h2>Categorie</h2><a href="{{ url_for('catalogo') }}">Tutto il catalogo {{ icona('freccia') }}</a></div>
+<section class="categorie">
+{% for c in categorie %}
+  <a href="{{ url_for('catalogo', cat=c.slug) }}"><span class="ico">{{ ico_categoria(c.slug) }}</span><div><b>{{ c.nome }}</b><br><span>{{ c.n }} {{ 'prodotto' if c.n == 1 else 'prodotti' }}</span></div></a>
+{% endfor %}
+</section>
+
+<div class="sezione-tit"><h2>Nuovi arrivi</h2><a href="{{ url_for('catalogo') }}">Vedi tutti {{ icona('freccia') }}</a></div>
 <div class="griglia">{% for p in prodotti %}{{ card_prodotto(p) }}{% else %}<p>Nessun prodotto pubblicato.</p>{% endfor %}</div>
 {% endblock %}

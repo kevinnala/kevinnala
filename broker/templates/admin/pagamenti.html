@@ -1,13 +1,13 @@
 {% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
 {% block corpo %}
-<h1>Pagamenti ai fornitori</h1>
-<p class="piccolo">Un pagamento diventa <b>da pagare</b> solo quando la spedizione e consegnata al cliente (PIN confermato).</p>
-<table><tr><th>Fornitore</th><th>IBAN</th><th>Ordine / tracking</th><th>Spedizione</th><th class="num">Importo</th><th>Stato</th><th>Scadenza</th><th></th></tr>
-{% for p in pagamenti %}<tr><td>{{ p.ragione_sociale }}</td><td class="piccolo">{{ p.iban or '—' }}</td><td>{{ p.ordine }}<br><span class="piccolo">{{ p.tracking }}</span></td>
-<td>{{ stato_badge(p.stato_sped) }}</td><td class="num">{{ p.importo|euro }}</td><td>{{ stato_badge(p.stato) }}</td><td>{{ p.scadenza or '—' }}</td>
-<td>{% if p.stato == 'da_pagare' %}<form method="post" class="filtri" style="margin:0">{{ csrf_input() }}<input type="hidden" name="id" value="{{ p.id }}">
-<input name="riferimento" placeholder="CRO bonifico" style="width:130px"><button class="btn-ok" style="margin:0">Pagato</button></form>
-{% elif p.stato == 'pagato' %}{{ p.pagato_il }} {{ p.riferimento or '' }}{% endif %}</td></tr>
-{% else %}<tr><td colspan="8">Nessun pagamento.</td></tr>{% endfor %}
-</table>
+<div class="testata"><div><span class="sopra">Amministrazione</span><h1>Pagamenti ai fornitori</h1><p>Un pagamento diventa "da pagare" solo quando la merce e consegnata al cliente con il PIN.</p></div></div>
+<div class="tabella"><table>
+<thead><tr><th>Fornitore</th><th>Ordine</th><th>Spedizione</th><th class="num">Importo</th><th>Stato</th><th>Scadenza</th><th></th></tr></thead>
+<tbody>{% for p in pagamenti %}<tr><td><b>{{ p.ragione_sociale }}</b><br><span class="piccolo mono">{{ p.iban or 'IBAN mancante' }}</span></td><td class="mono">{{ p.ordine }}<br><span class="piccolo">{{ p.tracking }}</span></td>
+<td>{{ stato_badge(p.stato_sped) }}</td><td class="num"><b>{{ p.importo|euro }}</b></td><td>{{ stato_badge(p.stato) }}</td><td>{{ p.scadenza or '—' }}</td>
+<td>{% if p.stato == 'da_pagare' %}<form method="post" style="display:flex;gap:6px">{{ csrf_input() }}<input type="hidden" name="id" value="{{ p.id }}">
+<input name="riferimento" placeholder="CRO bonifico" style="width:140px;padding:6px 10px"><button class="btn-ok btn-picc">Pagato</button></form>
+{% elif p.stato == 'pagato' %}<span class="piccolo">{{ p.pagato_il }} · {{ p.riferimento or '' }}</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" style="text-align:center;padding:40px">Nessun pagamento.</td></tr>{% endfor %}</tbody>
+</table></div>
 {% endblock %}

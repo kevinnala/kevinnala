@@ -1,41 +1,52 @@
-{% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}
+{% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}{% from "_icone.html" import icona with context %}
 {% block titolo %}{{ p.nome_pubblico }} · {{ NOME }}{% endblock %}
 {% block corpo %}
-<p class="piccolo"><a href="{{ url_for('catalogo') }}">Catalogo</a> › <a href="{{ url_for('catalogo', cat=p.slug) }}">{{ p.categoria }}</a></p>
-<div class="due">
+<p class="piccolo" style="margin-top:0"><a href="{{ url_for('catalogo') }}">Catalogo</a> &nbsp;/&nbsp; <a href="{{ url_for('catalogo', cat=p.slug) }}">{{ p.categoria }}</a></p>
+<div class="scheda">
   <div class="galleria">
-    {% for f in foto %}<img src="{{ url_for('media', nome=f.file) }}" alt="">{% else %}<div class="card">Nessuna foto disponibile</div>{% endfor %}
+    {% if foto %}
+      <img class="principale" id="fotoPrincipale" src="{{ url_for('media', nome=foto[0].file) }}" alt="{{ p.nome_pubblico }}">
+      {% if foto|length > 1 %}<div class="miniature">{% for f in foto %}<img src="{{ url_for('media', nome=f.file) }}" onclick="document.getElementById('fotoPrincipale').src=this.src" alt="">{% endfor %}</div>{% endif %}
+    {% else %}<div class="principale nofoto">Foto in arrivo</div>{% endif %}
   </div>
   <div>
+    <span class="sopra">{{ p.categoria }} · Cod. {{ p.codice_pubblico }}</span>
     <h1>{{ p.nome_pubblico }}</h1>
-    <p class="piccolo">Codice articolo {{ p.codice_pubblico }}</p>
-    <p class="prezzo" style="font-size:1.6rem">{{ p.prezzo|euro }} <span class="piccolo">/ {{ p.unita }} IVA esclusa</span></p>
-    <table>
-      <tr><th>Origine</th><td>{{ p.origine }}</td></tr>
-      <tr><th>Quantita minima</th><td>{{ p.quantita_minima }} {{ p.unita }}</td></tr>
-      <tr><th>Disponibilita</th><td>{{ p.disponibilita }} {{ p.unita }}</td></tr>
-      <tr><th>Peso unitario</th><td>{{ p.peso_kg }} kg</td></tr>
-      <tr><th>Preparazione</th><td>{{ p.giorni_preparazione }} giorni lavorativi + controllo e consegna</td></tr>
-      <tr><th>Spedizione</th><td>{{ p.paesi_spedizione }} · gestita da noi tramite il nostro magazzino</td></tr>
-      <tr><th>Campioni</th><td>{% if p.campioni == 'no' %}Non disponibili{% elif p.campioni == 'gratis' %}Gratuiti (paghi solo la spedizione){% else %}A pagamento: {{ p.prezzo_campione_cliente|euro }} + IVA{% endif %}</td></tr>
-    </table>
-    {% if p.descrizione_pubblica %}<h2>Descrizione</h2><p>{{ p.descrizione_pubblica }}</p>{% endif %}
+    <span class="chip">{{ icona('luogo') }}Origine: {{ p.origine }}</span>
+    <div class="prezzo-grande">{{ p.prezzo|euro }} <small>/ {{ p.unita }} · IVA esclusa</small></div>
+    <div class="dati">
+      <div><span>Quantita minima</span><b>{{ p.quantita_minima }} {{ p.unita }}</b></div>
+      <div><span>Disponibilita</span><b>{{ p.disponibilita }} {{ p.unita }}</b></div>
+      <div><span>Peso unitario</span><b>{{ p.peso_kg }} kg</b></div>
+      <div><span>Preparazione</span><b>{{ p.giorni_preparazione }} giorni lavorativi</b></div>
+      <div><span>Spedizione</span><b>{{ p.paesi_spedizione }}, tramite nostro magazzino</b></div>
+      <div><span>Campioni</span><b>{% if p.campioni == 'no' %}Non disponibili{% elif p.campioni == 'gratis' %}Gratuiti{% else %}{{ p.prezzo_campione_cliente|euro }} + IVA{% endif %}</b></div>
+    </div>
     {% if utente and utente.ruolo == 'cliente' %}
-      <form method="post" action="{{ url_for('carrello_aggiungi') }}" class="card">
+      <form method="post" action="{{ url_for('carrello_aggiungi') }}" class="ordina">
         {{ csrf_input() }}<input type="hidden" name="prodotto_id" value="{{ p.id }}">
-        <label>Quantita ({{ p.unita }}, minimo {{ p.quantita_minima }})</label>
-        <input type="number" name="quantita" min="{{ p.quantita_minima }}" max="{{ p.disponibilita }}" value="{{ p.quantita_minima }}" required>
-        <button>Aggiungi al carrello</button>
+        <label style="margin-top:0">Quantita ({{ p.unita }}) · minimo {{ p.quantita_minima }}</label>
+        <div class="quantita">
+          <input type="number" name="quantita" min="{{ p.quantita_minima }}" max="{{ p.disponibilita }}" value="{{ p.quantita_minima }}" required>
+          <button>{{ icona('carrello') }}Aggiungi al carrello</button>
+        </div>
       </form>
       {% if p.campioni != 'no' %}
-      <form method="post" action="{{ url_for('carrello_aggiungi') }}">
+      <form method="post" action="{{ url_for('carrello_aggiungi') }}" style="margin-top:10px">
         {{ csrf_input() }}<input type="hidden" name="prodotto_id" value="{{ p.id }}"><input type="hidden" name="campione" value="1">
-        <button class="btn-sec">Richiedi un campione</button>
+        <button class="btn-sec btn-largo">{{ icona('campione') }}Richiedi un campione{{ ' gratuito' if p.campioni == 'gratis' }}</button>
       </form>
       {% endif %}
     {% elif not utente %}
-      <div class="card"><a href="{{ url_for('login', next=request.path) }}">Accedi</a> o <a href="{{ url_for('registrati', tipo='cliente') }}">registra la tua azienda</a> per ordinare.</div>
+      <div class="ordina"><b>Vuoi ordinare?</b><p class="piccolo" style="margin:4px 0 12px">Vendiamo solo ad aziende con partita IVA UE.</p>
+        <div class="gruppo-btn" style="margin:0"><a class="btn" href="{{ url_for('registrati', tipo='cliente') }}">Apri un conto aziendale</a><a class="btn btn-sec" href="{{ url_for('login', next=request.path) }}">Accedi</a></div></div>
     {% endif %}
+    <div class="garanzie">
+      <div>{{ icona('scudo') }}Produttore verificato con visura camerale e P.IVA</div>
+      <div>{{ icona('magazzino') }}Merce controllata nel nostro magazzino prima della consegna</div>
+      <div>{{ icona('qr') }}Tracciamento completo e conferma di consegna con PIN</div>
+    </div>
+    {% if p.descrizione_pubblica %}<h2>Descrizione</h2><p style="color:var(--ink2)">{{ p.descrizione_pubblica }}</p>{% endif %}
   </div>
 </div>
 {% endblock %}

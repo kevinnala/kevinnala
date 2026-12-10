@@ -1,42 +1,49 @@
-{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}
+{% extends "base.html" %}{% from "_macro.html" import csrf_input, stato_badge with context %}{% from "_icone.html" import icona with context %}
 {% block corpo %}
-<h1>{{ p.nome_fornitore }} {{ stato_badge(p.stato) }}</h1>
+<p class="piccolo" style="margin-top:0"><a href="{{ url_for('admin_prodotti') }}">Prodotti</a> / {{ p.nome_fornitore }}</p>
+<div class="testata"><div><span class="sopra">Revisione prodotto</span><h1>{{ p.nome_fornitore }} {{ stato_badge(p.stato) }}</h1></div></div>
 <div class="due">
 <div class="card">
-  <h2 style="margin-top:0">Dati del fornitore (interni)</h2>
-  <table>
+  <h3>Dati del fornitore <span class="badge">Interni</span></h3>
+  {% if foto %}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">{% for f in foto %}<img src="{{ url_for('media', nome=f.file) }}" style="width:120px;height:90px;object-fit:cover;border-radius:10px">{% endfor %}</div>{% endif %}
+  <table class="chiave">
     <tr><th>Fornitore</th><td><a href="{{ url_for('admin_fornitore', fid=p.fornitore_id) }}">{{ p.ragione_sociale }}</a> {{ stato_badge(p.stato_fornitore) }}</td></tr>
-    <tr><th>Codice fornitore</th><td>{{ p.codice_fornitore or '—' }}</td></tr>
-    <tr><th>Prezzo fornitore</th><td>{{ p.prezzo_fornitore|euro }} / {{ p.unita }}</td></tr>
-    <tr><th>Min. / Disp.</th><td>{{ p.quantita_minima }} / {{ p.disponibilita }} {{ p.unita }}</td></tr>
+    <tr><th>Codice fornitore</th><td class="mono">{{ p.codice_fornitore or '—' }}</td></tr>
+    <tr><th>Prezzo fornitore</th><td><b>{{ p.prezzo_fornitore|euro }}</b> / {{ p.unita }}</td></tr>
+    <tr><th>Minimo · disponibili</th><td>{{ p.quantita_minima }} · {{ p.disponibilita }} {{ p.unita }}</td></tr>
     <tr><th>Peso</th><td>{{ p.peso_kg }} kg</td></tr>
-    <tr><th>Campioni</th><td>{{ p.campioni }} {% if p.campioni == 'pagamento' %}({{ p.prezzo_campione|euro }}){% endif %}</td></tr>
+    <tr><th>Campioni</th><td>{{ {'no':'Non disponibili','gratis':'Gratuiti','pagamento':'A pagamento'}[p.campioni] }}{% if p.campioni == 'pagamento' %} ({{ p.prezzo_campione|euro }}){% endif %}</td></tr>
     <tr><th>Spedisce in</th><td>{{ p.paesi_spedizione }}</td></tr>
   </table>
-  <p>{{ p.descrizione or '' }}</p>
-  <div class="miniature">{% for f in foto %}<img src="{{ url_for('media', nome=f.file) }}">{% endfor %}</div>
-  <p class="piccolo">Controlla che foto e descrizione non contengano marchi, nomi o contatti del fornitore.</p>
+  {% if p.descrizione %}<p class="piccolo" style="border-top:1px solid var(--linea);padding-top:12px">{{ p.descrizione }}</p>{% endif %}
+  <p class="aiuto">{{ icona('avviso') }} Controlla che foto e descrizione non contengano marchi, nomi o contatti del fornitore.</p>
 </div>
 <form method="post" class="card">{{ csrf_input() }}
-  <h2 style="margin-top:0">Scheda pubblica</h2>
+  <h3>Scheda pubblica</h3>
   <label>Nome pubblico (univoco)</label>
-  <input name="nome_pubblico" value="{{ p.nome_pubblico or '' }}">
-  <p class="piccolo">Codice pubblico: <b>{{ p.codice_pubblico or 'da generare' }}</b>
-  <button name="azione" value="genera_nome" class="btn-sec" style="margin:0 0 0 8px;padding:3px 10px" formnovalidate>Genera nome e codice</button></p>
+  <div style="display:flex;gap:8px"><input name="nome_pubblico" value="{{ p.nome_pubblico or '' }}" placeholder="Genera o scrivi un nome">
+  <button name="azione" value="genera_nome" class="btn-sec" formnovalidate>Genera</button></div>
+  <p class="aiuto">Codice articolo: <b class="mono">{{ p.codice_pubblico or 'verra generato' }}</b></p>
   <label>Descrizione pubblica</label>
   <textarea name="descrizione_pubblica">{{ p.descrizione_pubblica if p.descrizione_pubblica is not none else (p.descrizione or '') }}</textarea>
   <div class="riga">
     <div><label>Categoria</label><select name="categoria_id"><option value="">—</option>
       {% for c in categorie %}<option value="{{ c.id }}" {{ 'selected' if p.categoria_id == c.id }}>{{ c.nome }}</option>{% endfor %}</select></div>
-    <div><label>Provvigione % (vuoto = categoria/generale)</label><input name="provvigione" value="{{ p.provvigione if p.provvigione is not none else '' }}"></div>
+    <div><label>Provvigione %</label><input name="provvigione" value="{{ p.provvigione if p.provvigione is not none else '' }}" placeholder="Categoria / generale"></div>
   </div>
-  <p>Provvigione applicata: <b>{{ perc }}%</b> → prezzo al cliente <b>{{ prezzo|euro }}</b> / {{ p.unita }}
-  <span class="piccolo">(guadagno {{ (prezzo - p.prezzo_fornitore)|euro }} per unita)</span></p>
-  <label>Note interne</label><textarea name="note_admin">{{ p.note_admin or '' }}</textarea>
-  <button name="azione" value="salva" class="btn-sec">Salva</button>
-  <button name="azione" value="pubblica" class="btn-ok">Salva e pubblica</button>
-  <button name="azione" value="rifiutato" class="btn-err">Rifiuta</button>
-  <button name="azione" value="sospeso" class="btn-sec">Sospendi</button>
+  <div class="card scura" style="margin:18px 0 0;padding:18px 20px">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div><span class="sopra" style="color:#8a9099">Prezzo al cliente</span><div class="prezzo" style="color:#fff;margin-top:6px">{{ prezzo|euro }} <small style="color:#a9aeb6">/ {{ p.unita }}</small></div></div>
+      <div style="text-align:right"><span class="sopra" style="color:#8a9099">Guadagno · {{ perc }}%</span><div class="prezzo" style="color:#7fd1b9;margin-top:6px">{{ (prezzo - p.prezzo_fornitore)|euro }}</div></div>
+    </div>
+  </div>
+  <label>Note interne</label><textarea name="note_admin" style="min-height:60px">{{ p.note_admin or '' }}</textarea>
+  <div class="gruppo-btn">
+    <button name="azione" value="pubblica" class="btn-ok">{{ icona('spunta') }}Salva e pubblica</button>
+    <button name="azione" value="salva" class="btn-sec">Salva</button>
+    <button name="azione" value="rifiutato" class="btn-err">Rifiuta</button>
+    <button name="azione" value="sospeso" class="btn-sec">Sospendi</button>
+  </div>
 </form>
 </div>
 {% endblock %}

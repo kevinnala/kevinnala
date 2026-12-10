@@ -1,9 +1,11 @@
 {% extends "base.html" %}{% from "_macro.html" import stato_badge with context %}
 {% block corpo %}
-<h1>Ordini</h1>
-<table><tr><th>Ordine</th><th>Cliente</th><th>Data</th><th>Pagamento</th><th class="num">Totale</th><th class="num">Provvigione</th><th>Stato</th></tr>
-{% for o in ordini %}<tr><td><a href="{{ url_for('admin_ordine', oid=o.id) }}">{{ o.codice }}</a></td><td>{{ o.ragione_sociale }} ({{ o.paese }})</td>
-<td>{{ o.creato }}</td><td>{{ o.metodo_pagamento }}</td><td class="num">{{ o.totale|euro }}</td><td class="num">{{ o.margine|euro }}</td><td>{{ stato_badge(o.stato) }}</td></tr>
-{% else %}<tr><td colspan="7">Nessun ordine.</td></tr>{% endfor %}
-</table>
+<div class="testata"><div><span class="sopra">Vendite</span><h1>Ordini</h1></div></div>
+<div class="tabella"><table>
+<thead><tr><th>Ordine</th><th>Cliente</th><th>Data</th><th>Pagamento</th><th class="num">Totale</th><th class="num">Provvigione</th><th>Stato</th></tr></thead>
+<tbody>{% for o in ordini %}<tr><td><a class="mono" href="{{ url_for('admin_ordine', oid=o.id) }}"><b>{{ o.codice }}</b></a></td><td>{{ o.ragione_sociale }}<br><span class="piccolo">{{ PAESI[o.paese] }}</span></td>
+<td>{{ o.creato[:16] }}</td><td>{{ {'carta':'Carta','bonifico':'Bonifico'}.get(o.metodo_pagamento, o.metodo_pagamento) }}</td><td class="num">{{ o.totale|euro }}</td>
+<td class="num" style="color:var(--verde);font-weight:700">{{ o.margine|euro }}</td><td>{{ stato_badge(o.stato) }}</td></tr>
+{% else %}<tr><td colspan="7" style="text-align:center;padding:40px">Nessun ordine.</td></tr>{% endfor %}</tbody>
+</table></div>
 {% endblock %}

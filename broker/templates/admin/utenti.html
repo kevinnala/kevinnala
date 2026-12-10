@@ -1,13 +1,16 @@
 {% extends "base.html" %}{% from "_macro.html" import csrf_input with context %}
 {% block corpo %}
-<h1>Staff e magazzino</h1>
-<table><tr><th>Email</th><th>Ruolo</th><th>Creato</th></tr>
-{% for u in utenti %}<tr><td>{{ u.email }}</td><td>{{ u.ruolo }}</td><td>{{ u.creato }}</td></tr>{% endfor %}</table>
-<form method="post" class="card" style="max-width:600px;margin-top:16px">{{ csrf_input() }}
-  <h2 style="margin-top:0">Nuovo utente</h2>
-  <div class="riga"><div><label>Email</label><input type="email" name="email" required></div>
-  <div><label>Password</label><input type="password" name="password" minlength="8" required></div>
-  <div><label>Ruolo</label><select name="ruolo"><option value="magazzino">Magazzino / autista</option><option value="admin">Amministratore</option></select></div></div>
-  <button>Crea</button>
+<div class="testata"><div><span class="sopra">Sistema</span><h1>Staff e magazzino</h1></div></div>
+<div class="due">
+<div class="tabella"><table>
+<thead><tr><th>Email</th><th>Ruolo</th><th>Creato</th></tr></thead>
+<tbody>{% for u in utenti %}<tr><td><b>{{ u.email }}</b></td><td>{{ {'admin':'Amministratore','magazzino':'Magazzino / autista'}[u.ruolo] }}</td><td>{{ u.creato[:10] }}</td></tr>{% endfor %}</tbody></table></div>
+<form method="post" class="card">{{ csrf_input() }}
+  <h3>Nuovo utente</h3>
+  <label>Email</label><input type="email" name="email" required>
+  <label>Password</label><input type="password" name="password" minlength="8" required>
+  <label>Ruolo</label><select name="ruolo"><option value="magazzino">Magazzino / autista</option><option value="admin">Amministratore</option></select>
+  <button class="btn-largo" style="margin-top:18px">Crea utente</button>
 </form>
+</div>
 {% endblock %}
