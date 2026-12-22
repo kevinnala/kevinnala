@@ -166,3 +166,4 @@ in contraddizione: Madison, opzione Size 1/2.
 - 22/12 Menu principale: aggiunta voce "Guide" (/blogs/guide) dopo Arredamento. Visibile nella barra laterale (computer) e nel menu del telefono.
 - 22/12 Voce menu rinominata GUIDE (maiuscolo come le altre nel menu telefono); tema: snippet ariel-shop-nav mostra "Guide" nella barra laterale (pubblicato con ok).
 - 22/12 Confermato da Federico: tutti i cieli auto senza sottomaglina. Guida cielo auto aggiornata (vale per diamante, vellutino, scamosciato).
+- 22/12 Configuratore tende (tenda di fondo + sovratenda) in PROVA sul tema 199689797958: sezione ariel-curtain-configurator, template page.configuratore-tende. Non sul sito. Anteprima: /pages/tappezzeria?view=configuratore-tende&preview_theme_id=199689797958
