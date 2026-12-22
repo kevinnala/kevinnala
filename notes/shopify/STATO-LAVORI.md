@@ -163,3 +163,4 @@ in contraddizione: Madison, opzione Size 1/2.
 - 19/12 Smedo: 24 varianti colore con codice cartella (Col. 02–38), foto per colore + cartella, descrizione/SEO aggiornate. Prezzo invariato.
 - 22/12 Guide: nuova grafica elenco guide e pagina guida su tema di prova (indice, prodotti citati, guide correlate, box WhatsApp). In attesa di ok per pubblicare tema + 30 guide.
 - 22/12 Guide PUBBLICATE: nuova grafica sul tema attivo (pubblicato con ok) + 30 guide visibili. Verificate tutte 30 + elenco, computer e telefono: pagine ok, nessun errore, nessuna foto rotta.
+- 22/12 Menu principale: aggiunta voce "Guide" (/blogs/guide) dopo Arredamento. Visibile nella barra laterale (computer) e nel menu del telefono.
