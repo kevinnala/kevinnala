@@ -165,3 +165,4 @@ in contraddizione: Madison, opzione Size 1/2.
 - 22/12 Guide PUBBLICATE: nuova grafica sul tema attivo (pubblicato con ok) + 30 guide visibili. Verificate tutte 30 + elenco, computer e telefono: pagine ok, nessun errore, nessuna foto rotta.
 - 22/12 Menu principale: aggiunta voce "Guide" (/blogs/guide) dopo Arredamento. Visibile nella barra laterale (computer) e nel menu del telefono.
 - 22/12 Voce menu rinominata GUIDE (maiuscolo come le altre nel menu telefono); tema: snippet ariel-shop-nav mostra "Guide" nella barra laterale (pubblicato con ok).
+- 22/12 Confermato da Federico: tutti i cieli auto senza sottomaglina. Guida cielo auto aggiornata (vale per diamante, vellutino, scamosciato).
