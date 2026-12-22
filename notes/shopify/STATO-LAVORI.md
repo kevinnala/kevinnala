@@ -162,3 +162,4 @@ in contraddizione: Madison, opzione Size 1/2.
 - 17/12 FATTO (ok titolare): correzione menu mobile pubblicata sul tema live 199253983558 (assets/global.js: altezza schermo letta prima delle modifiche, scrittura solo se cambia). Verificata sul sito: menu si apre; apertura media ~142 ms (prima ~163, tema di prova ~122). Da fare: "Convalida correzione" INP in Search Console; controllo esito ~metà gennaio. Tema di prova 199689797958 eliminabile dal titolare.
 - 19/12 Smedo: 24 varianti colore con codice cartella (Col. 02–38), foto per colore + cartella, descrizione/SEO aggiornate. Prezzo invariato.
 - 22/12 Guide: nuova grafica elenco guide e pagina guida su tema di prova (indice, prodotti citati, guide correlate, box WhatsApp). In attesa di ok per pubblicare tema + 30 guide.
+- 22/12 Guide PUBBLICATE: nuova grafica sul tema attivo (pubblicato con ok) + 30 guide visibili. Verificate tutte 30 + elenco, computer e telefono: pagine ok, nessun errore, nessuna foto rotta.
