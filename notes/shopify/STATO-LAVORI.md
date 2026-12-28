@@ -167,4 +167,4 @@ in contraddizione: Madison, opzione Size 1/2.
 - 22/12 Voce menu rinominata GUIDE (maiuscolo come le altre nel menu telefono); tema: snippet ariel-shop-nav mostra "Guide" nella barra laterale (pubblicato con ok).
 - 22/12 Confermato da Federico: tutti i cieli auto senza sottomaglina. Guida cielo auto aggiornata (vale per diamante, vellutino, scamosciato).
 - 22/12 Configuratore tende (tenda di fondo + sovratenda) in PROVA sul tema 199689797958: sezione ariel-curtain-configurator, template page.configuratore-tende. Non sul sito. Anteprima: /pages/tappezzeria?view=configuratore-tende&preview_theme_id=199689797958
-- 28/12 Collezione tessuti d'arredamento: aggiunti 34 tessuti Nofire per tende (124→158). Velvet senza tag OSCURANTE, Smedo tipo 'Tessuto per tappezzeria'. Pulsanti Tendaggi/Oscuranti basati su nome+tipo prodotto: fatto sul tema di prova, da pubblicare.
+- 28/12 Collezione tessuti d'arredamento: aggiunti 34 tessuti Nofire per tende (124→158). Velvet senza tag OSCURANTE, Smedo tipo 'Tessuto per tappezzeria'. Pulsanti Tendaggi/Oscuranti basati su nome+tipo prodotto: pubblicati sul sito e verificati (Tendaggi 37, Oscuranti 5, Tappezzeria 35, Velluti 12).
