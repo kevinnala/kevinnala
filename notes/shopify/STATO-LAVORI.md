@@ -174,3 +174,4 @@ in contraddizione: Madison, opzione Size 1/2.
 - 28/12 Prova carrello Wave (Tenda completa, 200x250, Lino 285): carrello corretto con 3 righe (tessuto 5 m, confezione 30€, binario 75€), totale 994,55€, dati di taglio nelle note riga. Carrello di prova svuotato. Nota: riepilogo mostra 'Totale stimato' con 15€ spedizione stimata, i riquadri dicono 'spedizione esclusa'.
 - 28/12 Configuratore Wave: tolta la spedizione stimata (15€) dal riepilogo; ora 'Totale · X € · spedizione esclusa', uguale al carrello. Pubblicato e riprovato (completa 994,55€, confezionata 919,55€), carrelli di prova svuotati.
 - 28/12 Tessuti tende archiviati (Kenzo, Bond, Noell, Raquel, Champion, Cross, Loneta…): Federico decide di NON riattivarne nessuno. Non riproporre.
+- 28/12 Redirect /products/bastone-acciaio -> /products/bastone-acciaio-2 creato e verificato (301).
