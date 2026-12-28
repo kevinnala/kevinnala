@@ -176,3 +176,4 @@ in contraddizione: Madison, opzione Size 1/2.
 - 28/12 Tessuti tende archiviati (Kenzo, Bond, Noell, Raquel, Champion, Cross, Loneta…): Federico decide di NON riattivarne nessuno. Non riproporre.
 - 28/12 Redirect /products/bastone-acciaio -> /products/bastone-acciaio-2 creato e verificato (301).
 - 28/12 /products/evolution: nessun prodotto (nemmeno archiviato), nessun redirect, niente nelle note. Lasciato 404 in attesa che Federico dica cos'era.
+- 28/12 Configuratore Wave: casella di conferma ingrandita + avviso sotto 'Acquista tenda su misura' disattivato; link 'Consulta il tessuto' nascosto se non è 'Solo tessuto'. Nuovo riquadro 'Vuoi la tenda già confezionata?' (snippets/ariel-wave-product-cta) nelle schede dei prodotti della collezione tendaggi disponibili: porta al configuratore con il tessuto già scelto (?tessuto=titolo). Pubblicato e verificato su telefono.
